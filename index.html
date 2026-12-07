@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet black gallery wall; the work is loud, the site is not.
    IDEA: a printed lookbook / contact sheet you flip through, one piece at a time.
@@ -101,6 +101,12 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 .pressbox blockquote{margin:0}.pressbox .pub{font-family:'Old English Text MT','UnifrakturMaguntia',Georgia,serif;font-size:26px;margin:0 0 6px}.pressbox .hl{font-size:22px;font-weight:600;margin:0 0 16px}.pressbox p{font-size:17px;color:#cfd5d3;margin:0 0 14px;font-family:Georgia,'Times New Roman',serif}.pressbox cite{color:var(--soft);font-size:14px;font-style:normal}
 @media(max-width:700px){.pressbox{grid-template-columns:1fr}}
 .press.top{margin:0 0 clamp(32px,4vw,56px)}.press.top+.wild{margin:0 0 clamp(32px,4vw,56px)}
+.rollout{background:#f3f3ea;border-radius:6px;padding:clamp(8px,1.1vw,14px) clamp(8px,1.1vw,14px) 0;margin-top:clamp(14px,2vw,26px)}
+.rp{background:#1d1c1e;border-radius:12px;padding:clamp(14px,2.4vw,34px) clamp(14px,3vw,46px) clamp(18px,2.8vw,40px)}
+.rp-bar{display:flex;justify-content:space-between;gap:12px;font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;color:#a9a8a4;font-size:clamp(13px,1.3vw,17px);border-bottom:1px solid #5b5a58;padding-bottom:6px;margin-bottom:clamp(14px,2vw,24px)}
+.rp-bar sup{font-size:.6em}
+.rp-intro{color:#e9e8e2;font-size:clamp(14px,1.3vw,17px);max-width:70ch;margin:0 0 clamp(14px,2vw,22px)}
+.rp-cap{font-family:"Roboto Condensed","Arial Narrow",sans-serif;color:#141414;text-align:center;font-size:clamp(16px,2.3vw,30px);line-height:1.2;padding:clamp(12px,1.8vw,22px) 8px clamp(14px,2vw,24px);letter-spacing:-.01em}
 .cst{font-size:clamp(24px,3vw,36px)}
 .resume{max-width:1100px}.rhead{text-align:center;max-width:760px;margin:0 auto 34px}.rhead .ptitle{margin-bottom:14px}
 .rsum{color:#cfd5d3;font-size:17px;margin:0 0 12px}.rmeta{color:var(--soft);font-size:15px;margin:0}.rmeta a,.list a,.projs a{color:var(--mint)}
@@ -185,16 +191,20 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <figure class="slide"><img src="img/cs/lvr-4.webp" srcset="img/cs/lvr-4-s.webp 1100w, img/cs/lvr-4.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture: campaign photos with giant mushroom props, a pool, skaters and product. Concept board and style guides reduced on-set ambiguity and kept tone and product focus consistent across assets." loading="lazy"></figure>
     <figure class="slide"><img src="img/cs/lvr-5.webp" srcset="img/cs/lvr-5-s.webp 1100w, img/cs/lvr-5.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Rollout and impact: new web UI, wheatpaste campaign and social feed curation. Unified rollout across web, social and OOH wheatpaste drove 72% sell-through in key accounts before end-of-season sales." loading="lazy"></figure>
   </div>
-    <section class="wild" aria-labelledby="pd-wild-h">
-      <h3 id="pd-wild-h" class="rh">In the wild · Malibu + Calabasas</h3>
-      <div class="wildgrid">
+    <figure class="slide rollout" aria-labelledby="pd-roll">
+      <div class="rp">
+        <div class="rp-bar"><span>Rollout · Wheatpaste</span><span>”The Perfect Day”</span></div>
+        <p class="rp-intro" id="pd-roll">Wheatpaste was one of the three rollout channels, next to the new web UI and the social feed. These are the posters as they ran on the street, along the PCH and in Malibu and Calabasas, around the Trippy Summer Store.</p>
+          <div class="wildgrid">
       <figure style="--r:0.7500"><img src="img/pd/pch-wall.webp" srcset="img/pd/pch-wall-420.webp 420w, img/pd/pch-wall.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="Row of purple posters on a freeway wall along the Pacific Coast Highway" loading="lazy"></figure>
       <figure style="--r:0.7500"><img src="img/pd/malibu-pier.webp" srcset="img/pd/malibu-pier-420.webp 420w, img/pd/malibu-pier.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="Poster on a utility box under the Malibu Sport Fishing Pier sign" loading="lazy"></figure>
       <figure style="--r:1.3333"><img src="img/pd/street-box.webp" srcset="img/pd/street-box-420.webp 420w, img/pd/street-box.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="540" alt="Posters on a green utility box on a Malibu sidewalk" loading="lazy"></figure>
       <figure style="--r:1.3333"><img src="img/pd/sidewalk-box.webp" srcset="img/pd/sidewalk-box-420.webp 420w, img/pd/sidewalk-box.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="540" alt="Rainbow posters on a utility box beside a parked car" loading="lazy"></figure>
       <figure style="--r:0.7500"><img src="img/pd/calabasas.webp" srcset="img/pd/calabasas-420.webp 420w, img/pd/calabasas.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="Poster on a utility box in front of a Calabasas sign" loading="lazy"></figure>
       </div>
-    </section>
+      </div>
+      <figcaption class="rp-cap">Real-world wheatpaste brought the campaign to the streets around the Calabasas store</figcaption>
+    </figure>
   </article>
   <article class="cs" id="new-balance">
   <h2 class="ptitle cst">New Balance x MSFTSrep<span>“0.01”</span></h2>
@@ -210,16 +220,20 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <figure class="slide"><img src="img/cs/nb-2.webp" srcset="img/cs/nb-2-s.webp 1100w, img/cs/nb-2.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Systems: Instagram content guide, shot list, and brand and photography guidelines. They kept every team aligned through last-minute casting changes." loading="lazy"></figure>
     <figure class="slide"><img src="img/cs/nb-3.webp" srcset="img/cs/nb-3-s.webp 1100w, img/cs/nb-3.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture results: wheatpaste poster, Jaden Smith campaign photo with skateboard, launch event invite and film stills. 10,000+ wheatpaste posters across NYC and LA and 6.2M+ Instagram accounts reached in 3 days." loading="lazy"></figure>
   </div>
-    <section class="wild" aria-labelledby="wild-h">
-      <h3 id="wild-h" class="rh">In the wild · New York + Los Angeles</h3>
-      <div class="wildgrid">
+    <figure class="slide rollout" aria-labelledby="nb-roll">
+      <div class="rp">
+        <div class="rp-bar"><span>Rollout · Wheatpaste</span><span>NB <sup>x</sup> MSFTSrep 0.01</span></div>
+        <p class="rp-intro" id="nb-roll">The posters from the Capture Results slide, as they ran on the street: part of the 10,000+ 72” wheatpaste run across New York and Los Angeles for the 0.01 launch.</p>
+          <div class="wildgrid">
       <figure style="--r:0.7500"><img src="img/wp/nyc-skater-t.webp" srcset="img/wp/nyc-skater-t-420.webp 420w, img/wp/nyc-skater-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="A skater walks past a New York wall covered in 0.01 wheatpaste posters" loading="lazy"></figure>
       <figure style="--r:0.8000"><img src="img/wp/big-homie-t.webp" srcset="img/wp/big-homie-t-420.webp 420w, img/wp/big-homie-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="900" alt="Black and white close-up of “The Big Homie” poster among graffiti" loading="lazy"></figure>
       <figure style="--r:0.7500"><img src="img/wp/nyc-corner-t.webp" srcset="img/wp/nyc-corner-t-420.webp 420w, img/wp/nyc-corner-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="People cross a New York street corner lined with 0.01 posters" loading="lazy"></figure>
       <figure style="--r:0.7500"><img src="img/wp/001-bw-t.webp" srcset="img/wp/001-bw-t-420.webp 420w, img/wp/001-bw-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="Black and white close-up of the 0.01 sneaker poster over graffiti" loading="lazy"></figure>
       <figure style="--r:0.5625"><img src="img/wp/la-billboard-t.webp" srcset="img/wp/la-billboard-t-420.webp 420w, img/wp/la-billboard-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="1280" alt="The 0.01 billboard above a Los Angeles freeway" loading="lazy"></figure>
       </div>
-    </section>
+      </div>
+      <figcaption class="rp-cap">10,000+ wheatpaste posters took the 0.01 campaign onto the streets of NYC + LA</figcaption>
+    </figure>
   </article>
 </div></section>
 
