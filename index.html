@@ -77,7 +77,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .doc .btn{align-self:flex-start;margin-top:auto}
 .contact{border-top:1px solid var(--line)}
 .contact h2{font-size:clamp(34px,5vw,60px)}
-.mail{font-size:clamp(20px,2.6vw,30px);color:var(--mint);word-break:break-all;margin:14px 0 22px;display:block;text-decoration:none}
+.mail{font-size:16px;color:var(--mint);word-break:break-all;margin:0 0 12px;display:block;text-decoration:none}
 .links{display:flex;gap:10px;flex-wrap:wrap}
 footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
 .note{font-size:13px;color:#6f7876;margin-top:16px}
@@ -154,7 +154,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 </div></section>
 
 <section class="band contact" id="contact"><div class="in">
-  <h2>Let's make something.</h2>
+  <h2 class="sr">Contact</h2>
   <span class="mail" id="mail"></span>
   <div class="links" id="clinks"></div>
 </div></section>
@@ -522,7 +522,7 @@ if(EMAIL){
   mail.style.color = 'var(--soft)';
 }
 $('#clinks').insertAdjacentHTML('beforeend', LINKS.map(l=>`<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')
-  + `<a class="btn" href="https://drive.google.com/file/d/13q-Q2g5tVw0f7CGqsdy3zIE4NMLp9eZf/view?usp=drivesdk" target="_blank" rel="noopener">Résumé (PDF)</a>`);
+  + `<a class="btn" href="https://drive.google.com/file/d/1NVQP2vGtkIyOA1BiBptobc1XyoErvAUu/view?usp=drivesdk" target="_blank" rel="noopener">Résumé (PDF)</a>`);
 }
 </script>
 </body>
