@@ -739,7 +739,7 @@ cold.addEventListener('click',()=>{coldMin=true;coldTry();});
 function allReady(){return P.every(p=>p.loaded);}
 const barFill=document.querySelector('#bar i'),barEl=document.getElementById('bar'),barT0=performance.now();let barShown=0;
 (function barTick(){if(!document.getElementById('cold'))return;
-  const real=(P.filter(p=>p.loaded).length+(sunReady?1:0))/(P.length+1),paced=Math.min(1,(performance.now()-barT0)/((reduce?600:seen?2300:3700)));
+  const real=(P.filter(p=>p.loaded).length+(sunReady?1:0))/(P.length+1),paced=Math.min(1,(performance.now()-barT0)/((reduce?600:seen?2500:3700)));
   barShown+=(Math.min(real,paced)-barShown)*0.12;if(Math.min(real,paced)>=1&&barShown>0.985)barShown=1;
   barFill.style.transform='scaleX('+barShown.toFixed(4)+')';barEl.setAttribute('aria-valuenow',Math.round(barShown*100));
   if(barShown>=1&&!coldMin){coldMin=true;coldTry();}
