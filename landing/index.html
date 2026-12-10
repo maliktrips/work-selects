@@ -729,7 +729,7 @@ let homeReady=false,coldMin=false,coldDone=false;
 const cold=document.getElementById('cold');
 let seen=false;try{seen=localStorage.getItem('pw_seen')==='1';}catch(e){}
 // opening credits: the names roll under the load bar like a film's titles
-const CREDITS=['COACHELLA','SELFRIDGES UK','JADEN SMITH','WILLOW SMITH','NEW BALANCE','THRASHER','GALERIES LAFAYETTE CHAMPS-ÉLYSÉES','HOLT RENFREW','GR8 JAPAN','LUISA VIA ROMA','MSFTSrep','JUST WATER','NIK DODANI','RAURY','XIUHTEZCATL MARTINEZ','HIGH SEASON','501CTHREE','LOS ANGELES TIMES','RIZ LA VIE'];
+const CREDITS=['COACHELLA','SELFRIDGES UK','JADEN SMITH','WILLOW SMITH','NEW BALANCE','THRASHER','GALERIES LAFAYETTE CHAMPS-ÉLYSÉES','HOLT RENFREW','GR8 JAPAN','LUISA VIA ROMA','MSFTSrep','JUST WATER','NIK DODANI','RAURY','XIUHTEZCATL MARTINEZ','HIGH SEASON','SAMSUNG','LOS ANGELES TIMES','RIZ LA VIE'];
 {const box=document.getElementById('credits'),roll=box.querySelector('.roll');
   if(reduce){box.classList.add('all');roll.innerHTML='<b>'+CREDITS.join(' · ')+'</b>';}
   else{roll.innerHTML=CREDITS.map(n=>'<b>'+n+'</b>').join('');const per=seen?0.16:0.2,n=CREDITS.length;   // hard cuts, one name at a time
