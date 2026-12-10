@@ -67,6 +67,10 @@ html,body{margin:0;height:100%;background:#000;color:#bfeeea;font:300 14px/1.4 S
 <canvas id="c" class="blur" aria-label="A small solar system of four planets and a moon. Drag to turn or look around, tap a planet to warp."></canvas>
 <div id="flash"></div><div id="tunnel"></div>
 <style>
+#mhint{position:fixed;z-index:8;left:0;top:0;pointer-events:none;font:500 9px/1 Sora,system-ui,sans-serif;letter-spacing:.24em;padding-left:.24em;color:#ffd9c8;text-shadow:0 0 10px rgba(0,0,0,.9);opacity:0;white-space:nowrap;will-change:transform,opacity}
+#mhint.go{animation:mhint 4.6s ease forwards}
+@keyframes mhint{0%{opacity:0}16%{opacity:.9}68%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#mhint.go{animation-duration:3.6s}}
 #about{position:fixed;z-index:8;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 20px calc(64px + env(safe-area-inset-bottom));pointer-events:none;
   opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 #about.on{opacity:1;transform:none}
@@ -132,6 +136,7 @@ html,body{margin:0;height:100%;background:#000;color:#bfeeea;font:300 14px/1.4 S
 #cred .go{margin-top:12px;text-align:center;font:500 12px/1 Sora,system-ui,sans-serif;letter-spacing:.08em;color:#fff}
 #cred .win:focus-visible{outline:2px solid #9fe6f2;outline-offset:4px}
 </style>
+<div id="mhint" aria-hidden="true">CONTACT</div>
 <div id="cred" aria-hidden="true">
   <p class="line">Creative direction across 30+ global retail locations.</p>
   <div class="deck" aria-label="Credentials, swipe for more">
@@ -482,6 +487,7 @@ const lineMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,op
 const streaks=new THREE.LineSegments(lg,lineMat);streaks.frustumCulled=false;streaks.renderOrder=2;cam.add(streaks);
 
 // ---------- camera rig ----------
+const mhint=document.getElementById('mhint'),mhV=new THREE.Vector3(),mhU=new THREE.Vector3();let mhOn=false;
 let state='intro',cur=0,az=0,el=0.82,warp=null;
 const nearDist=i=>P[i].size/(0.62*tanH*Math.min(1,cam.aspect));
 const topDist=()=>3.6/(tanH*Math.min(1,cam.aspect));
@@ -708,6 +714,12 @@ function placeLabels(dt){cam.updateMatrixWorld();upv.setFromMatrixColumn(cam.mat
   // Full list only with the artwork ring out; socials link under the front badge
   {const on=state==='near'&&cur===CRED&&openK>0.55&&!panelOpen(),cr=document.getElementById('cred');if(cr.classList.contains('on')!==on){cr.classList.toggle('on',on);cr.setAttribute('aria-hidden',!on);cr.querySelector('.win').tabIndex=on?0:-1;if(!on){cr.querySelector('.deck').scrollLeft=0;window.credGo&&credGo(0);}}}
   {const on=state==='near'&&cur===ABOUT&&openK>0.55&&!panelOpen();const ab=document.getElementById('about');if(ab.classList.contains('on')!==on){ab.classList.toggle('on',on);ab.setAttribute('aria-hidden',!on);}}
+  // a small CONTACT hint fades in and out by the moon each time you arrive on ABOUT
+  {const on=state==='near'&&cur===ABOUT&&openK>0.55&&!panelOpen()&&!warp;
+   if(on!==mhOn){mhOn=on;mhint.classList.remove('go');if(on){void mhint.offsetWidth;mhint.classList.add('go');}}
+   if(on){const m=P[CONTACT].holder;m.updateMatrixWorld();mhV.copy(m.position).project(cam);const x=(mhV.x+1)/2*innerWidth,y=(1-mhV.y)/2*innerHeight;
+     mhU.setFromMatrixColumn(cam.matrixWorld,1);mhV.copy(m.position).addScaledVector(mhU,m.scale.x).project(cam);const r=Math.abs((1-mhV.y)/2*innerHeight-y);
+     mhint.style.transform=`translate(${Math.round(Math.min(innerWidth-40,Math.max(40,x)))}px,${Math.round(Math.max(8,y+r+10))}px) translateX(-50%)`;}}
   {const on=state==='near'&&cur===CONTACT&&openK>0.55&&!panelOpen();const ct=document.getElementById('contact');if(ct.classList.contains('on')!==on){ct.classList.toggle('on',on);ct.setAttribute('aria-hidden',!on);}}
   if(!(state==='near'&&cur===ART&&open))nudged=false;          // re-arm whenever the works fold away or you leave
   if(!nudged&&state==='near'&&cur===ART&&openK>=1&&!panelOpen()){nudged=true;warmWorks(artCards.map(c=>c.userData.k));
