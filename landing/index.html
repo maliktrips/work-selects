@@ -487,7 +487,7 @@ const lineMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,op
 const streaks=new THREE.LineSegments(lg,lineMat);streaks.frustumCulled=false;streaks.renderOrder=2;cam.add(streaks);
 
 // ---------- camera rig ----------
-const mhint=document.getElementById('mhint'),mhV=new THREE.Vector3(),mhU=new THREE.Vector3();let mhOn=false;
+const mhint=document.getElementById('mhint'),mhV=new THREE.Vector3(),mhU=new THREE.Vector3();let mhOn=false,mhSeen=false;try{mhSeen=!!sessionStorage.getItem('mhSeen')}catch(e){}
 let state='intro',cur=0,az=0,el=0.82,warp=null;
 const nearDist=i=>P[i].size/(0.62*tanH*Math.min(1,cam.aspect));
 const topDist=()=>3.6/(tanH*Math.min(1,cam.aspect));
@@ -716,8 +716,9 @@ function placeLabels(dt){cam.updateMatrixWorld();upv.setFromMatrixColumn(cam.mat
   {const on=state==='near'&&cur===ABOUT&&openK>0.55&&!panelOpen();const ab=document.getElementById('about');if(ab.classList.contains('on')!==on){ab.classList.toggle('on',on);ab.setAttribute('aria-hidden',!on);}}
   // a small CONTACT hint fades in and out by the moon each time you arrive on ABOUT
   {const on=state==='near'&&cur===ABOUT&&openK>0.55&&!panelOpen()&&!warp;
-   if(on!==mhOn){mhOn=on;mhint.classList.remove('go');if(on){void mhint.offsetWidth;mhint.classList.add('go');}}
-   if(on){const m=P[CONTACT].holder;m.updateMatrixWorld();mhV.copy(m.position).project(cam);const x=(mhV.x+1)/2*innerWidth,y=(1-mhV.y)/2*innerHeight;
+   if(on&&!mhOn&&!mhSeen){mhOn=true;mhSeen=true;try{sessionStorage.setItem('mhSeen','1')}catch(e){}mhint.classList.add('go');}
+   if(mhOn){const v=on?'':'hidden';if(mhint.style.visibility!==v)mhint.style.visibility=v;}
+   if(on&&mhOn){const m=P[CONTACT].holder;m.updateMatrixWorld();mhV.copy(m.position).project(cam);const x=(mhV.x+1)/2*innerWidth,y=(1-mhV.y)/2*innerHeight;
      mhU.setFromMatrixColumn(cam.matrixWorld,1);mhV.copy(m.position).addScaledVector(mhU,m.scale.x).project(cam);const r=Math.abs((1-mhV.y)/2*innerHeight-y);
      mhint.style.transform=`translate(${Math.round(Math.min(innerWidth-40,Math.max(40,x)))}px,${Math.round(Math.max(8,y+r+10))}px) translateX(-50%)`;}}
   {const on=state==='near'&&cur===CONTACT&&openK>0.55&&!panelOpen();const ct=document.getElementById('contact');if(ct.classList.contains('on')!==on){ct.classList.toggle('on',on);ct.setAttribute('aria-hidden',!on);}}
