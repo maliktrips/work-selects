@@ -34,8 +34,8 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 
 /* top bar: centered like the original site */
-.bar{padding:44px max(5vw,18px) 8px;text-align:center}
-.bar .in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.bar{padding:40px max(5vw,18px) 0;text-align:center}
+.bar .in{display:flex;flex-direction:column;align-items:center;gap:10px}
 .logo{display:inline-block}.logo img{height:22px;width:auto}
 .nav{display:flex;gap:clamp(6px,2.5vw,28px);flex-wrap:wrap;justify-content:center}
 .nav a{text-decoration:none;color:var(--mint2);letter-spacing:.08em;font-size:13px;font-weight:600;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center}
@@ -46,6 +46,15 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:500 15px/1 inherit;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
 .tabs small{opacity:.6;margin-left:6px}
+.bio{max-width:62ch;margin:0 auto 30px;text-align:center;color:#cfd5d3;font-size:clamp(15px,1.4vw,17px);line-height:1.6}
+.bio{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-size:14px;color:var(--soft);margin:0 auto 14px;letter-spacing:.01em;line-height:1.5}
+.tabs{border:0;padding:0;gap:0 2px;margin-bottom:26px}
+.tabs button{text-transform:none;letter-spacing:0;font:400 15px/1 inherit;padding:0 4px;min-height:36px;border:0;border-radius:0;background:none;color:var(--soft)}
+.tabs button+button::before{content:"/";color:var(--line);margin-right:8px;display:inline-block}
+.tabs button[aria-pressed=true]{background:none;box-shadow:none;color:var(--mint);text-decoration:underline;text-underline-offset:5px}
+
+.tabs small{display:none}
+
 .grid{display:flex;gap:22px;align-items:flex-start}.grid .col{flex:1 1 0;display:flex;flex-direction:column}
 .tile{break-inside:avoid;margin:0 0 26px;display:block;width:100%;text-align:left;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
 .tile .ph{overflow:hidden;background:var(--card);border-radius:4px}
@@ -60,6 +69,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .view.open{display:grid}
 .view .pic{overflow:auto;padding:clamp(12px,3vw,40px);display:flex;justify-content:center;align-items:flex-start;overscroll-behavior:contain}
 .view .pic img{max-width:min(100%,1100px);height:auto;margin:auto}.stackv{display:flex;flex-direction:column;gap:18px;align-items:center;width:100%}
+.phone{width:min(340px,72vw);padding:12px;border-radius:48px;background:#161719;box-shadow:0 0 0 2px #45494c,0 24px 60px rgba(0,0,0,.6);margin:auto;flex:none}.phone .scr{max-height:min(700px,76vh);overflow-y:auto;border-radius:36px;background:#fff;scrollbar-width:none;overscroll-behavior:contain}.phone .scr::-webkit-scrollbar{display:none}.view .pic .phone img{max-width:100%;width:100%;display:block;margin:0}@media(max-width:900px){.phone{width:min(260px,64vw);border-radius:40px;padding:10px}.phone .scr{max-height:46vh;border-radius:30px}}
 .view aside{border-left:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;gap:16px;overflow:auto;background:#060707}
 .view .k{color:var(--mint);font-size:14px;font-weight:500}
 .view h2{font-size:clamp(24px,2.4vw,32px)}
@@ -108,6 +118,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 .rp-intro{color:#e9e8e2;font-size:clamp(14px,1.3vw,17px);max-width:70ch;margin:0 0 clamp(14px,2vw,22px)}
 .rp-cap{font-family:"Roboto Condensed","Arial Narrow",sans-serif;color:#141414;text-align:center;font-size:clamp(16px,2.3vw,30px);line-height:1.2;padding:clamp(12px,1.8vw,22px) 8px clamp(14px,2vw,24px);letter-spacing:-.01em}
 .cst{font-size:clamp(24px,3vw,36px)}
+.addon{margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,52px);border-top:1px dashed var(--line)}.addon .ptitle{margin-bottom:12px}.addon-tag{text-align:center;color:var(--mint);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}.addon-intro{text-align:center;color:#cfd5d3;font-size:17px;max-width:62ch;margin:0 auto 22px}
 .resume{max-width:1100px}.rhead{text-align:center;max-width:760px;margin:0 auto 34px}.rhead .ptitle{margin-bottom:14px}
 .rsum{color:#cfd5d3;font-size:17px;margin:0 0 12px}.rmeta{color:var(--soft);font-size:15px;margin:0}.rmeta a,.list a,.projs a{color:var(--mint)}
 .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,4vw,56px);align-items:start}
@@ -131,6 +142,10 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 }
 @media(max-width:520px){
   .nav a{font-size:12px;letter-spacing:.06em}
+  .bio{font-size:13px}
+  .tabs button{font-size:12.5px;min-height:32px;padding:0 2px;white-space:nowrap;flex:none}
+  .tabs button+button::before{margin-right:4px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -148,7 +163,8 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 </div></header>
 
 <main id="top">
-<section class="band" id="work" style="padding-top:28px"><div class="in">
+<section class="band" id="work" style="padding-top:6px"><div class="in">
+  <p class="bio">At the intersection of culture &amp; commerce</p>
   <div class="tabs" role="group" aria-label="Filter work" id="tabs"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -205,6 +221,29 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
       </div>
       <figcaption class="rp-cap">Real-world wheatpaste brought the campaign to the streets around the Calabasas store</figcaption>
     </figure>
+    <section class="addon" id="samsung" aria-labelledby="ss-h">
+      <p class="addon-tag">0.5 · Same day, same set</p>
+      <h3 id="ss-h" class="ptitle cst">Samsung Galaxy x MSFTSrep<span>Eco-Conscious Accessories · 2023</span></h3>
+      <p class="addon-intro">The Samsung shoot ran on the same day and at the same location as “The Perfect Day.” One set, split into two productions.</p>
+      <dl class="facts">
+        <div><dt>Goal</dt><dd>Capture launch content for the Samsung Galaxy x MSFTSrep eco-conscious accessories inside the Trippy Summer world, with no second production day.</dd></div>
+        <div><dt>Role</dt><dd>Campaign Lead. Global Brand Director.</dd></div>
+        <div><dt>Scope</dt><dd>Shoot guide and call sheet, casting, stills and Super 8 capture, post-production, delivery to Samsung partners and media.</dd></div>
+        <div><dt>Channels</dt><dd>Social content, partner and media assets, Trippy Summer story.</dd></div>
+      </dl>
+      <figure class="slide rollout" aria-labelledby="ss-roll">
+        <div class="rp">
+          <div class="rp-bar"><span>Capture · Super 8 + Instax</span><span>Samsung Galaxy <sup>x</sup> MSFTSrep</span></div>
+          <p class="rp-intro" id="ss-roll">Before the shoot, I wrote a guide that taught the team to shoot on Instax, Super 8 and other film cameras, and how the film gets developed. The same doc held the call sheet that ran the day and set the deliverables.</p>
+          <div class="wildgrid">
+            <figure style="--r:1.0000"><img src="img/ss/camera.webp" srcset="img/ss/camera-420.webp 420w, img/ss/camera.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="720" alt="A hand holds a Super 8 camera painted in a rainbow gradient on the sand" loading="lazy"></figure>
+            <figure style="--r:0.6970"><img src="img/ss/courthouse.webp" srcset="img/ss/courthouse-420.webp 420w, img/ss/courthouse.webp 720w" sizes="(max-width:700px) 50vw, 18vw" width="720" height="1033" alt="Instax photo with a mint-to-lime frame of a skater outside the Malibu Courthouse" loading="lazy"></figure>
+            <figure style="--r:1.3158"><img src="img/ss/phones.webp" srcset="img/ss/phones-420.webp 420w, img/ss/phones.webp 1600w" sizes="(max-width:700px) 100vw, 40vw" width="1600" height="1216" alt="Super 8 still of four hands raising Samsung Galaxy phones in MSFTSrep cases against the sky" loading="lazy"></figure>
+          </div>
+        </div>
+        <figcaption class="rp-cap">One location, one day, two campaigns</figcaption>
+      </figure>
+    </section>
   </article>
   <article class="cs" id="new-balance">
   <h2 class="ptitle cst">New Balance x MSFTSrep<span>“0.01”</span></h2>
@@ -367,35 +406,62 @@ const EMAIL = 'maliktrips@gmail.com';
 const LINKS = [{t:'Instagram',u:'https://instagram.com/maliktrips'}];
 
 const CASE = {'perfect-day':'luisaviaroma','nb-msftsrep-digital':'new-balance','wheatpaste':'new-balance'};
-const CATS = {music:'Music and tour', fashion:'Fashion and retail', art:'Art and identity'};
+const CATS = {apparel:'Apparel', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
+ {id:'vision-merch',only:'apparel',t:'Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
+  d:'Tour tee and hoodie for JADEN\u2019s Vision Tour: A North American Journey. The tee stacks the tour dates, and the hoodie leaves a blank box for the wearer to write their name and a note to their future self.'},
+ {id:'heart-ringer',only:'apparel',t:'“2024: A Case Study of Young Love” Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design, photography',w:1171,h:853,
+  d:'Ringer tee from the 2024: A Case Study of Young Love merchandise, with a hand-drawn heart graphic, shot on film at Salvation Mountain.'},
  {id:'jaden-vision',t:'Vision Tour',c:'JADEN',cat:'music',r:'Art direction, merchandise',w:1200,h:2641,
   d:'Tour poster, routing and merchandise for JADEN’s Vision North American tour.'},
- {id:'msftsrep-fw20',t:'Fall/Winter 2020 Collection',c:'MSFTSrep',cat:'fashion',r:'Collection design',w:1080,h:1350,
+ {id:'msftsrep-fw20',t:'Fall/Winter 2020 Collection',c:'MSFTSrep',cat:'apparel',r:'Collection design',w:1080,h:1350,
   d:'Full lineup for the MSFTSrep Fall/Winter 2020 collection, apparel to skate decks.'},
  {id:'jaden-2024',t:'2024 Album Cover & Merch Photography',c:'JADEN',cat:'music',r:'Cover art photography, merchandise photography',w:1200,h:2080,
   d:'Shot the album cover for JADEN\u2019s 2024: A Case Study of the Effects of Young Love, plus the merchandise photography for the release.'},
- {id:'wheatpaste',t:'0.01 Wheatpaste Campaign',c:'New Balance x MSFTSrep',cat:'fashion',r:'Creative direction, OOH',w:1536,h:2048,
+ {id:'gr8-japan',t:'GR8 Tokyo Pop-Up',c:'GR8 Japan x MSFTSrep',cat:'fashion',sub:'GBD for GR8 Japan x MSFTSrep',r:'Global Brand Director (GBD)',w:1600,h:1067,
+  more:[{src:'img/gr8-harajuku-f.webp',w:1600,h:900,alt:'A model in an MSFTSrep puffer under the Harajuku street sign in Tokyo'}],
+  d:'MSFTSrep apparel on the floor at GR8 in Tokyo: printed puffers, tailoring and denim, with the launch shot on the streets of Harajuku.'},
+ {id:'holt-renfrew',t:'Holt Renfrew Merchandising + Shop Floor Layout',c:'MSFTSrep x Holt Renfrew',cat:'fashion',sub:'GBD for Holt Renfrew x MSFTSrep',r:'Global Brand Director (GBD)',w:1200,h:1600,
+  more:[{src:'img/holt-renfrew-racks-f.webp',w:1200,h:1600,alt:'Inside the MSFTSrep Trippy Summer shop-in-shop at Holt Renfrew: turf floor, printed wall graphics and apparel racks'},{src:'img/holt-renfrew-floor-f.webp',w:1200,h:1600,alt:'Trippy Summer event signage on the Holt Renfrew sales floor'},{src:'img/holt-renfrew-wall-f.webp',w:1125,h:1119,alt:'The Holt Renfrew x MSFTSrep Trippy Summer rainbow arch over a flower-garden wall on the shop floor'}],
+  d:'Merchandising and shop floor layout for the MSFTSrep Trippy Summer shop-in-shop at Holt Renfrew Yorkdale: turf floor, wall graphics, mannequins, racks and in-store signage.'},
+ {id:'nb-tokyo-lookbook',t:'0.01 New Balance Lookbook',c:'New Balance x MSFTSrep',cat:'apparel',r:'Styling, casting, photography',w:1290,h:1286,
+  d:'Nine looks pairing the 0.01 sneaker with MSFTSrep apparel, cast and shot on the street.'},
+ {id:'nb-white-la',t:'JADEN, In White 0.01s, Los Angeles (shot by 490tx)',sub:'Global Brand Direction',c:'New Balance x MSFTSrep',cat:'apparel',r:'Global Brand Direction',w:1125,h:1396,
+  more:[{src:'img/nb-white-skate-f.webp',w:1036,h:1295,alt:'A skater kickflips beside a model in MSFTSrep apparel and white 0.01 sneakers under a Los Angeles freeway'}],
+  d:'JADEN in the white 0.01 colorway with MSFTSrep graphic tee and shorts, shot on film by 490tx around the LA bridges.'},
+ {id:'nb-movie',t:'0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',r:'Associate Creative Director (ACD)',w:1600,h:1200,
+  more:[{src:'img/nb-movie-runway-f.webp',w:1600,h:1200,alt:'Title card “The Runway”: a model walks a curved concrete ramp beside a train yard'},{src:'img/nb-movie-bodybuilder-f.webp',w:1600,h:1200,alt:'Title card “The Bodybuilder”: an athlete in 0.01 sneakers kneels on a gym bench'}],
+  d:'Six campaign videos for the 0.01 launch, each following a different character in the shoe, like The Designer, The Runway and The Bodybuilder.'},
+ {id:'msftsrep-bts',t:'0.01 New Balance Shoot, BTS',c:'New Balance x MSFTSrep',cat:'apparel',r:'Production, BTS photography',w:1082,h:1600,
+  d:'Film photo from the 0.01 New Balance shoot: the crew in MSFTSrep apparel between takes, with Jaden filming.'},
+ {id:'harper-mcm',t:'HARPER x MCM Luggage',c:'HARPER Collective x MCM',cat:'fashion',r:'Campaign lead, product photography',w:1479,h:1600,
+  more:[{src:'img/harper-mcm-single-f.webp',w:1479,h:1600,alt:'A single black HARPER x MCM suitcase with cognac MCM handles'},{src:'img/harper-mcm-open-f.webp',w:1479,h:1600,alt:'An open HARPER x MCM suitcase showing the MCM monogram lining and orange straps'}],
+  d:'Product photography for the HARPER Collective x MCM luggage set: the full trio, a single case, and the monogram interior.'},
+ {id:'ui-ctv3',ui:1,t:'CTV3: Day Trippers Edition Site',c:'JADEN',cat:'music',r:'Web, UI',w:720,h:1126,fw:720,fh:1437,
+  d:'Mobile site for the CTV3 Day Trippers Edition release, built around hand-cut collage.'},
+ {id:'ui-fw21',ui:1,t:'MSFTSrep FW21 UI Redesign',c:'MSFTSrep',cat:'fashion',sub:'Creative Lead for MSFTSrep',r:'Creative Lead, UI redesign',w:720,h:984,fw:720,fh:1216,
+  d:'Redesign of the MSFTSrep mobile storefront for Fall/Winter 2021: campaign hero into a collage-style shop grid.'},
+ {id:'wheatpaste',t:'0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',r:'Global Brand Director',w:1536,h:2048,
   d:'10,000+ 72\u201d wheatpaste posters across New York and Los Angeles for the 0.01 launch, photographed in the wild.'},
- {id:'msftsrep-global-launch',t:'Global Retail Launch',c:'MSFTSrep',cat:'fashion',r:'Campaign design',w:2166,h:1802,
-  d:'Launch assets for the MSFTSrep global store rollout.'},
+ {id:'msftsrep-global-launch',t:'MSFTSrep Global Retail Launch Flyers',c:'MSFTSrep',cat:'fashion',r:'Campaign design',w:2166,h:1802,
+  d:'Launch flyers for the MSFTSrep global retail rollout.'},
  {id:'coachella-rebirth',t:'Rebirth',c:'Coachella x TRASHed',cat:'music',r:'Headlining artist, 2022',w:1200,h:1715,
   more:[{src:'img/coachella-lineup-f.webp',w:1182,h:857,alt:'Coachella x TRASHed Art of Recycling 2022 headlining artists poster, with Malik Trips circled in red'}],
   d:'Original digital illustration on sustainability, shown at Coachella 2022 as one of the headlining artists in the Art of Recycling showcase.'},
- {id:'msftsrep-brand-guidelines',t:'Brand Guidelines (sample)',c:'MSFTSrep',cat:'fashion',r:'Brand system',w:2443,h:1623,
+ {id:'msftsrep-brand-guidelines',t:'MSFTSrep Brand Guidelines',sub:'Global Brand Director',c:'MSFTSrep',cat:'fashion',r:'Global Brand Director',w:2443,h:1623,
   d:'Sample spreads from the MSFTSrep brand guidelines: logo use, typography and imagery.'},
- {id:'nb-msftsrep-digital',t:'0.01 Digital Marketing Selects',c:'New Balance x MSFTSrep',cat:'fashion',r:'Digital marketing',w:1200,h:919,
-  d:'Short-form video and social selects for the New Balance x MSFTSrep 0.01 release.'},
- {id:'perfect-day',t:'The Perfect Day In-Store Launch',c:'LUISA VIA ROMA x MSFTSrep',cat:'fashion',r:'Lead, Creative Producer',w:1092,h:1545,
-  d:'Trippy Summer Store posters for The Perfect Day in-store launch.'},
+ {id:'nb-msftsrep-digital',t:'0.01 Short-Form Video Strategy + Edit',c:'New Balance x MSFTSrep',cat:'fashion',r:'Short-form video strategy, edit',w:1200,h:919,
+  d:'Short-form video strategy and edit for the New Balance x MSFTSrep 0.01 release.'},
+ {id:'perfect-day',t:'“The Perfect Day” In-Store Launch Flyers',c:'LUISA VIA ROMA x MSFTSrep',cat:'fashion',r:'Lead, Creative Producer',w:1092,h:1545,
+  d:'Trippy Summer Store flyers for The Perfect Day in-store launch.'},
  {id:'like-a-star',t:'Like A Star',c:'Raury',cat:'music',r:'Cover art',w:829,h:872,
   d:'Artwork for Raury’s Like A Star.'},
  {id:'blue-ink',t:'Blue Ink',c:'Xiuhtezcatl Martinez',cat:'music',r:'Cover art',w:1080,h:1080,
   d:'Artwork for Xiuhtezcatl Martinez’s Blue Ink.'},
  {id:'syreland',t:'SYRELAND Ideation',c:'JADEN',cat:'music',r:'Ideation, social',w:1080,h:1080,
   d:'Early ideation and social grid planning for SYRELAND.'},
- {id:'high-season',t:'HIGH SEASON',c:'HIGH SEASON',cat:'fashion',r:'Design',w:1728,h:838,
-  d:'Design for HIGH SEASON.'},
+ {id:'high-season',t:'HIGH SEASON Apparel + Graphic Design',c:'HIGH SEASON',cat:'fashion',r:'Apparel design, graphic design',w:1728,h:838,
+  d:'Apparel and graphic design for HIGH SEASON.'},
  {id:'cosmic-pomegranate',t:'Cosmic Pomegranate Logotype',c:'Nik Dodani',cat:'art',r:'Logotype',w:1821,h:1038,
   d:'Logotype for Cosmic Pomegranate by Nik Dodani, in colour and one-colour versions.'},
  {id:'personal-four',t:'Personal Works',c:'Malik Trips',cat:'art',r:'Illustration',w:3000,h:3797,
@@ -410,7 +476,7 @@ const grid = $('#grid'), tabs = $('#tabs'), view = $('#view');
 
 const tiles = W.map(p => `<button class="tile" data-open="${p.id}" data-cat="${p.cat}">
   <div class="ph"><img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" loading="lazy"></div>
-  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(CATS[p.cat])}</p></button>`);
+  <h3>${esc(p.t)}</h3><p>${p.sub ? esc(p.sub) : esc(p.c)+' · '+esc(CATS[p.cat])}</p></button>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
 let nCols = 0;
@@ -422,6 +488,7 @@ const layout = () => {
   W.forEach((p,k) => {
     const el = tileEls[k];
     if(filter!=='all' && p.cat!==filter) return;
+    if(filter==='all' && p.only) return;
     let m = 0; for(let c=1;c<n;c++) if(hgt[c] < hgt[m] - 0.05) m = c;
     cols[m].append(el); hgt[m] += p.h/p.w + 0.25;
   });
@@ -430,7 +497,7 @@ const layout = () => {
 const gridObs = new ResizeObserver(() => { const w = grid.clientWidth; const n = w >= 940 ? 3 : w >= 560 ? 2 : 1; if(n !== nCols) layout(); });
 
 const counts = W.reduce((a,p)=>(a[p.cat]=(a[p.cat]||0)+1,a),{});
-tabs.innerHTML = [['all','All',W.length],...Object.entries(CATS).map(([k,v])=>[k,v,counts[k]||0])]
+tabs.innerHTML = [['all','All',W.filter(p=>!p.only).length],...Object.entries(CATS).map(([k,v])=>[k,v,counts[k]||0])]
   .map(([k,v,n],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${v}<small>${n}</small></button>`).join('');
 let filter = 'all';
 try{ filter = localStorage.getItem('mt-filter') || 'all'; }catch(e){}
@@ -445,13 +512,14 @@ applyFilter(filter);
 gridObs.observe(grid);
 
 let cur = -1, lastFocus = null;
-const list = () => W.filter(p => filter==='all' || p.cat===filter);
+const list = () => W.filter(p => filter==='all' ? !p.only : p.cat===filter);
 const show = id => {
   const L = list(); let i = L.findIndex(p=>p.id===id);
   const p = i<0 ? W.find(p=>p.id===id) : L[i];
   if(!p) return;
   const seq = i<0 ? W : L; if(i<0) i = W.indexOf(p);
   cur = i;
+  if(p.ui){ $('#vpic').innerHTML = `<div class="stackv"><div class="phone"><div class="scr" tabindex="0"><img src="img/${p.id}-f.webp" alt="${esc(p.c+', '+p.t)}" width="${p.fw}" height="${p.fh}"></div></div></div>`; $('#vpic').scrollTop = 0; } else
   $('#vpic').innerHTML = `<div class="stackv"><img src="img/${p.id}-f.webp" alt="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}">` + (p.more||[]).map(m=>`<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy">`).join('') + `</div>`;
   $('#vpic').scrollTop = 0;
   $('#vk').textContent = CATS[p.cat];
@@ -483,7 +551,7 @@ let sx = null;
 $('#vpic').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
 $('#vpic').addEventListener('touchend', e => { if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>60) step(dx<0?1:-1); sx=null; });
 
-const PAGES = ['case-studies','resume']; const SUB = {luisaviaroma:'case-studies','new-balance':'case-studies'};
+const PAGES = ['case-studies','resume']; const SUB = {luisaviaroma:'case-studies','new-balance':'case-studies',samsung:'case-studies'};
 const home = $('#top'), foot = document.querySelector('footer');
 const route = () => {
   const h = location.hash.slice(1);
@@ -525,5 +593,6 @@ $('#clinks').insertAdjacentHTML('beforeend', LINKS.map(l=>`<a class="btn" href="
   + `<a class="btn" href="https://drive.google.com/file/d/1NVQP2vGtkIyOA1BiBptobc1XyoErvAUu/view?usp=drivesdk" target="_blank" rel="noopener">Résumé (PDF)</a>`);
 }
 </script>
+
 </body>
 </html>
