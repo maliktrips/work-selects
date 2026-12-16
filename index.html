@@ -405,6 +405,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 const EMAIL = 'maliktrips@gmail.com';
 const LINKS = [{t:'Instagram',u:'https://instagram.com/maliktrips'}];
 
+const inCat = (p,f) => (p.cats||[p.cat]).includes(f);
 const CASE = {'perfect-day':'luisaviaroma','nb-msftsrep-digital':'new-balance','wheatpaste':'new-balance'};
 const CATS = {apparel:'Apparel', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
@@ -462,6 +463,8 @@ const W = [
   d:'Early ideation and social grid planning for SYRELAND.'},
  {id:'high-season',t:'HIGH SEASON Apparel + Graphic Design',c:'HIGH SEASON',cat:'fashion',r:'Apparel design, graphic design',w:1728,h:838,
   d:'Apparel and graphic design for HIGH SEASON.'},
+ {id:'msftsrep-fw22-zine',t:'MSFTSrep FW22 Zine + Selects',c:'MSFTSrep',cat:'art',cats:['art','apparel'],r:'Zine, art direction',w:1600,h:1155,
+  d:'The first Mystery School zine, made for the MSFTSrep \u201cMystery School\u201d Fall/Winter 2022 collection: the cover in hand, with selected pages on Jekyll Island, cymatics and the electric mind.'},
  {id:'cosmic-pomegranate',t:'Cosmic Pomegranate Logotype',c:'Nik Dodani',cat:'art',r:'Logotype',w:1821,h:1038,
   d:'Logotype for Cosmic Pomegranate by Nik Dodani, in colour and one-colour versions.'},
  {id:'personal-four',t:'Personal Works',c:'Malik Trips',cat:'art',r:'Illustration',w:3000,h:3797,
@@ -487,7 +490,7 @@ const layout = () => {
   const hgt = new Array(n).fill(0);
   W.forEach((p,k) => {
     const el = tileEls[k];
-    if(filter!=='all' && p.cat!==filter) return;
+    if(filter!=='all' && !inCat(p,filter)) return;
     if(filter==='all' && p.only) return;
     let m = 0; for(let c=1;c<n;c++) if(hgt[c] < hgt[m] - 0.05) m = c;
     cols[m].append(el); hgt[m] += p.h/p.w + 0.25;
@@ -496,7 +499,7 @@ const layout = () => {
 };
 const gridObs = new ResizeObserver(() => { const w = grid.clientWidth; const n = w >= 940 ? 3 : w >= 560 ? 2 : 1; if(n !== nCols) layout(); });
 
-const counts = W.reduce((a,p)=>(a[p.cat]=(a[p.cat]||0)+1,a),{});
+const counts = W.reduce((a,p)=>((p.cats||[p.cat]).forEach(k=>a[k]=(a[k]||0)+1),a),{});
 tabs.innerHTML = [['all','All',W.filter(p=>!p.only).length],...Object.entries(CATS).map(([k,v])=>[k,v,counts[k]||0])]
   .map(([k,v,n],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${v}<small>${n}</small></button>`).join('');
 let filter = 'all';
@@ -512,7 +515,7 @@ applyFilter(filter);
 gridObs.observe(grid);
 
 let cur = -1, lastFocus = null;
-const list = () => W.filter(p => filter==='all' ? !p.only : p.cat===filter);
+const list = () => W.filter(p => filter==='all' ? !p.only : inCat(p,filter));
 const show = id => {
   const L = list(); let i = L.findIndex(p=>p.id===id);
   const p = i<0 ? W.find(p=>p.id===id) : L[i];
