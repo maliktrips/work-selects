@@ -461,6 +461,9 @@ const W = [
   d:'Apparel and graphic design for HIGH SEASON.'},
  {id:'msftsrep-fw22-zine',t:'MSFTSrep FW22 Zine + Selects',c:'MSFTSrep',cat:'art',cats:['art','apparel'],under:'high-season',r:'Zine, art direction',w:1600,h:1155,
   d:'The first Mystery School zine, made for the MSFTSrep \u201cMystery School\u201d Fall/Winter 2022 collection: the cover in hand, with selected pages on Jekyll Island, cymatics and the electric mind.'},
+ {id:'thrasher',t:'Thrasher Magazine Print, 2019 + 2022',c:'Thrasher x MSFTSrep',cat:'apparel',cats:['apparel','fashion'],r:'Print campaign',w:1200,h:1543,tw:2740,th:1220,
+  more:[{src:'img/thrasher-2022-spread-f.webp',w:1600,h:1026,alt:'2022 MSFTSrep spread in Thrasher: a skater kickflips down campus steps on one page, a model in a pyramid hat and Hydrogen Wave Function hoodie stands in a skatepark on the other'},{src:'img/thrasher-2022-l-f.webp',w:1200,h:1536,alt:'Left page of the 2022 Thrasher spread: a black and white kickflip in printed MSFTSrep outerwear'},{src:'img/thrasher-2022-r-f.webp',w:1200,h:1536,alt:'Right page of the 2022 Thrasher spread: a model in a pyramid hat, Hydrogen Wave Function hoodie and light denim at a skatepark'}],
+  d:'Two MSFTSrep print placements in Thrasher Magazine. 2019: a full-page boardslide in the I LOVE YOU / TI AMO tee. 2022: a two-page spread pairing a black and white kickflip with a color portrait in the pyramid hat and Hydrogen Wave Function hoodie.'},
  {id:'cosmic-pomegranate',t:'Cosmic Pomegranate Logotype',c:'Nik Dodani',cat:'art',r:'Logotype',w:1821,h:1038,
   d:'Logotype for Cosmic Pomegranate by Nik Dodani, in colour and one-colour versions.'},
  {id:'personal-four',t:'Personal Works',c:'Malik Trips',cat:'art',r:'Illustration',w:3000,h:3797,
@@ -474,7 +477,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const grid = $('#grid'), tabs = $('#tabs'), view = $('#view');
 
 const tiles = W.map(p => `<button class="tile" data-open="${p.id}" data-cat="${p.cat}">
-  <div class="ph"><img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" loading="lazy"></div>
+  <div class="ph"><img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy"></div>
   <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
@@ -490,7 +493,7 @@ const layout = () => {
     if(filter==='all' && p.only) return;
     let m = 0; for(let c=1;c<n;c++) if(hgt[c] < hgt[m] - 0.05) m = c;
     if(p.under){ const u = cols.findIndex(c => c.querySelector(`[data-open="${p.under}"]`)); if(u >= 0) m = u; }
-    cols[m].append(el); hgt[m] += p.h/p.w + 0.25;
+    cols[m].append(el); hgt[m] += (p.th||p.h)/(p.tw||p.w) + 0.25;
   });
   grid.replaceChildren(...cols); nCols = n;
 };
