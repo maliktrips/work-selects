@@ -463,7 +463,7 @@ const W = [
   d:'Early ideation and social grid planning for SYRELAND.'},
  {id:'high-season',t:'HIGH SEASON Apparel + Graphic Design',c:'HIGH SEASON',cat:'fashion',r:'Apparel design, graphic design',w:1728,h:838,
   d:'Apparel and graphic design for HIGH SEASON.'},
- {id:'msftsrep-fw22-zine',t:'MSFTSrep FW22 Zine + Selects',c:'MSFTSrep',cat:'art',cats:['art','apparel'],r:'Zine, art direction',w:1600,h:1155,
+ {id:'msftsrep-fw22-zine',t:'MSFTSrep FW22 Zine + Selects',c:'MSFTSrep',cat:'art',cats:['art','apparel'],under:'high-season',r:'Zine, art direction',w:1600,h:1155,
   d:'The first Mystery School zine, made for the MSFTSrep \u201cMystery School\u201d Fall/Winter 2022 collection: the cover in hand, with selected pages on Jekyll Island, cymatics and the electric mind.'},
  {id:'cosmic-pomegranate',t:'Cosmic Pomegranate Logotype',c:'Nik Dodani',cat:'art',r:'Logotype',w:1821,h:1038,
   d:'Logotype for Cosmic Pomegranate by Nik Dodani, in colour and one-colour versions.'},
@@ -493,6 +493,7 @@ const layout = () => {
     if(filter!=='all' && !inCat(p,filter)) return;
     if(filter==='all' && p.only) return;
     let m = 0; for(let c=1;c<n;c++) if(hgt[c] < hgt[m] - 0.05) m = c;
+    if(p.under){ const u = cols.findIndex(c => c.querySelector(`[data-open="${p.under}"]`)); if(u >= 0) m = u; }
     cols[m].append(el); hgt[m] += p.h/p.w + 0.25;
   });
   grid.replaceChildren(...cols); nCols = n;
