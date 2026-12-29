@@ -515,39 +515,39 @@ const LINKS = [{t:'LinkedIn',u:'https://www.linkedin.com/in/malik-walton-b437a11
 const inCat = (p,f) => (p.cats||[p.cat]).includes(f);
 /* which campaign story each piece belongs to */
 const CASE = {'perfect-day':'luisaviaroma','nb-movie':'new-balance','wheatpaste':'new-balance','nb-nyc-flyer':'new-balance','nb-msftsrep-digital':'new-balance','msftsrep-fw21-films':'fw21','ui-fw21':'fw21','gr8-japan':'fw21'};
-/* under All, each of these campaigns shows as one tile that opens its full story; the separate pieces stay under the other filters */
+/* a campaign with two or more pieces in a tab shows there as one tile that opens its full story */
 const COVER = {
   'new-balance':{img:'wheatpaste',w:720,h:960,t:'NB 0.01 Campaign',s:'New Balance x MSFTSrep · Films, wheatpaste, launch flyer, short-form video'},
   fw21:{img:'msftsrep-fw21-films',w:720,h:401,t:'MSFTSrep FW21 Campaign',s:'MSFTSrep · Films, website, Selfridges and GR8 shop floors'}};
 const CATS = {apparel:'Apparel', ads:'Ads', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
- {id:'vision-merch',only:'apparel',t:'Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
+ {id:'vision-merch',only:'apparel',t:'Jaden Smith’s Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
   d:'Tour tee and hoodie for JADEN\u2019s Vision Tour: A North American Journey. The tee stacks the tour dates, and the hoodie leaves a blank box for the wearer to write their name and a note to their future self.'},
- {id:'heart-ringer',only:'apparel',t:'“2024: A Case Study of Young Love” Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design, photography',w:1171,h:853,
-  d:'Ringer tee from the 2024: A Case Study of Young Love merchandise, with a hand-drawn heart graphic, shot on film at Salvation Mountain.'},
+ {id:'heart-ringer',only:'apparel',t:'“2024: A Case Study of the Effects of Young Love” Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design, photography',w:1171,h:853,
+  d:'Ringer tee from the 2024: A Case Study of the Effects of Young Love merchandise, with a hand-drawn heart graphic, shot on film at Salvation Mountain.'},
  {id:'jaden-vision',t:'Jaden Smith’s Vision Tour',c:'JADEN',cat:'music',r:'Art direction, merchandise',w:1200,h:2641,
   d:'Tour poster, routing and merchandise for JADEN’s Vision North American tour.'},
  {id:'msftsrep-fw20',t:'MSFTSrep FW2020 Collection',c:'MSFTSrep',cat:'apparel',r:'Collection design',w:1080,h:1350,
-  d:'Full lineup for the MSFTSrep Fall/Winter 2020 collection, apparel to skate decks.'},
+  d:'Full lineup for the MSFTSrep FW2020 collection, apparel to skate decks.'},
  {id:'jaden-2024',t:'2024: A Case Study of the Effects of Young Love',c:'JADEN',cat:'music',r:'Cover art + merchandise',w:1200,h:2080,
   d:'Shot the album cover for JADEN\u2019s 2024: A Case Study of the Effects of Young Love, plus the merchandise photography for the release.'},
- {id:'nb-movie',t:'0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Associate Creative Director',yt:'DdJM_DulG7M',l:'The Designer',w:1600,h:1200,
+ {id:'nb-movie',t:'NB 0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Associate Creative Director',yt:'DdJM_DulG7M',l:'The Designer',w:1600,h:1200,
   more:[{yt:'7gbnkSpasdg',l:'The 0.01',src:'img/films/nb-001.webp',alt:'A dancer in black reaches toward a floating pyramid under power lines'},{yt:'gNu7dm65a2s',l:'The Runway',src:'img/nb-movie-runway-f.webp',alt:'Title card “The Runway”: a model walks a curved concrete ramp beside a train yard'},{yt:'26TkXCbWIsU',l:'The Architect',src:'img/films/nb-architect.webp',alt:'A basketball player drives past a bench of skaters in 0.01 sneakers'},{yt:'8TkvItLfgew',l:'The Artist',src:'img/films/nb-artist.webp',alt:'Title card “The Artist”: a drop cloth and paint cans on a studio floor'},{yt:'tR2-e5eEVXQ',l:'The Bodybuilder',src:'img/nb-movie-bodybuilder-f.webp',alt:'Title card “The Bodybuilder”: an athlete in 0.01 sneakers kneels on a gym bench'}],
   d:'Six campaign videos for the 0.01 launch, each following a different character in the shoe, like The Designer, The Runway and The Bodybuilder.'},
- {id:'wheatpaste',t:'0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Global Brand Director',w:1536,h:2048,
+ {id:'wheatpaste',t:'NB 0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Global Brand Director',w:1536,h:2048,
   d:'10,000+ 72\u201d wheatpaste posters across New York and Los Angeles for the 0.01 launch, photographed in the wild.'},
- {id:'nb-nyc-flyer',t:'0.01 Launch NYC Flyer',c:'New Balance x MSFTSrep',cat:'ads',cats:['ads','fashion'],r:'Campaign design',w:1080,h:1350,
+ {id:'nb-nyc-flyer',t:'NB 0.01 Launch NYC Flyer',c:'New Balance x MSFTSrep',cat:'ads',cats:['ads','fashion'],r:'Campaign design',w:1080,h:1350,
   d:'Flyer for the 0.01 launch in New York on Thursday, April 25: a shredded MSFTSrep hoodie caught on razor wire.'},
- {id:'nb-msftsrep-digital',t:'0.01 Short-Form Video Strategy + Edit',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Short-form video strategy, edit',w:1200,h:919,
+ {id:'nb-msftsrep-digital',t:'NB 0.01 Short-Form Video Strategy + Edit',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Short-form video strategy, edit',w:1200,h:919,
   d:'Short-form video strategy and edit for the New Balance x MSFTSrep 0.01 release.'},
- {id:'msftsrep-fw21-films',t:'MSFTSrep Fall/Winter 2021 Films',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Producer',yt:'_KfqRhkPUj0',l:'The ‘Untitled’ Collection, Part 1',w:1280,h:713,
+ {id:'msftsrep-fw21-films',t:'MSFTSrep FW21 Films',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Producer',yt:'_KfqRhkPUj0',l:'The ‘Untitled’ Collection, Part 1',w:1280,h:713,
   more:[{yt:'blsq4dg0aOE',l:'The ‘Untitled’ Collection, Part 2',src:'img/films/fw21-2.webp',alt:'A model in an MSFTSrep magnetic field puffer against downtown Los Angeles at night'}],
-  d:'Two-part campaign film for the MSFTSrep Fall/Winter 2021 ‘Untitled’ Collection, shot in black and white across the city.'},
+  d:'Two-part campaign film for the MSFTSrep FW21 ‘Untitled’ Collection, shot in black and white across the city.'},
  {id:'gr8-japan',t:'GR8 Tokyo Pop-Up',c:'GR8 Japan x MSFTSrep',cat:'fashion',sub:'GBD for GR8 Japan x MSFTSrep',r:'Global Brand Director',w:1600,h:1067,
   more:[{src:'img/gr8-harajuku-f.webp',w:1600,h:900,alt:'A model in an MSFTSrep puffer under the Harajuku street sign in Tokyo'}],
   d:'MSFTSrep apparel on the floor at GR8 in Tokyo: printed puffers, tailoring and denim, with the launch shot on the streets of Harajuku.'},
  {id:'ui-fw21',ui:1,t:'MSFTSrep FW21 UI Redesign',c:'MSFTSrep',cat:'fashion',sub:'Creative Lead for MSFTSrep',r:'Creative Lead, UI redesign',w:720,h:984,fw:720,fh:1216,
-  d:'Redesign of the MSFTSrep mobile storefront for Fall/Winter 2021: campaign hero into a collage-style shop grid.'},
+  d:'Redesign of the MSFTSrep mobile storefront for FW21: campaign hero into a collage-style shop grid.'},
  {id:'holt-renfrew',t:'Holt Renfrew Merchandising + Shop Floor Layout',c:'MSFTSrep x Holt Renfrew',cat:'fashion',sub:'GBD for Holt Renfrew x MSFTSrep',r:'Global Brand Director',w:1200,h:1600,
   more:[{src:'img/holt-renfrew-counter-f.webp',w:1200,h:1600,alt:'The other side of the shop: a striped hoodie rack, glass display counter, mannequins and the Trippy Summer logo wall over turf'},{src:'img/holt-renfrew-founders-f.webp',w:1200,h:1600,alt:'The three MSFTSrep founders talking on the turf inside the Holt Renfrew shop'},{src:'img/holt-renfrew-rack-wall-f.webp',w:1426,h:1600,alt:'Close view of the hanging racks under printed skateboards and a wall mural'},{src:'img/holt-renfrew-rack-left-f.webp',w:1372,h:1600,alt:'Close view of the striped hoodie rack beside the display counter'},{src:'img/holt-renfrew-instax-f.webp',w:1400,h:1399,alt:'Two Instax photos of the shop, one showing the skateboard wall and racks'},{src:'img/holt-renfrew-floor-f.webp',w:1200,h:1600,alt:'Trippy Summer pop-up sign at Holt Renfrew Ogilvy in Montreal'}],
   d:'Merchandising and shop floor layout for the MSFTSrep Trippy Summer shop-in-shop at Holt Renfrew Yorkdale, Spring/Summer 2022: turf floor, wall graphics, mannequins, racks and in-store signage.'},
@@ -566,7 +566,7 @@ const W = [
   d:'Original digital illustration on sustainability, shown at Coachella 2022 as one of the headlining artists in the Art of Recycling showcase.'},
  {id:'msftsrep-brand-guidelines',t:'MSFTSrep Brand Guidelines',sub:'Global Brand Director',c:'MSFTSrep',cat:'fashion',r:'Global Brand Director',w:2443,h:1623,
   d:'Sample spreads from the MSFTSrep brand guidelines: logo use, typography and imagery.'},
- {id:'msftsrep-trippy21-film',t:'Trippy Summer ’21 Film',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Producer',yt:'Xss18GeRHKg',l:'Trippy Summer ’21',w:934,h:708,
+ {id:'msftsrep-trippy21-film',t:'MSFTSrep Trippy Summer ’21 Film',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Producer',yt:'Xss18GeRHKg',l:'Trippy Summer ’21',w:934,h:708,
   d:'Campaign film for the MSFTSrep Trippy Summer 2021 collection, with the painted Trippy Summer bus.'},
  {id:'perfect-day',t:'“The Perfect Day” In-Store Launch Flyers',c:'LUISAVIAROMA x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Lead Creative Producer',w:1092,h:1545,
   d:'Trippy Summer Store flyers for The Perfect Day in-store launch.'},
@@ -605,7 +605,9 @@ const tileEls = [...holder.children];
 const covers = Object.fromEntries(Object.entries(COVER).map(([id,c]) => { const d = document.createElement('div'); d.className = 'tw';
   d.innerHTML = `<a class="tile cover" href="#${id}"><div class="ph"><img src="img/${c.img}-t.webp" alt="" width="${c.w}" height="${c.h}" loading="lazy"></div><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><span class="camp">See the full campaign →</span></a>`;
   return [id,d]; }));
-const inAll = p => !p.only && !COVER[CASE[p.id]];
+const inTab = (p,f) => f==='all' ? !p.only : inCat(p,f);
+const grouped = (p,f) => { const c = CASE[p.id]; return !!COVER[c] && W.filter(q => CASE[q.id]===c && inTab(q,f)).length > 1; };
+const tabCount = f => { const L = W.filter(p => inTab(p,f)); return L.filter(p => !grouped(p,f)).length + new Set(L.filter(p => grouped(p,f)).map(p => CASE[p.id])).size; };
 /* looping tiles play like a GIF, only while on screen */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const loopObs = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if(en.isIntersecting && !calm) v.play().catch(()=>{}); else v.pause(); }), {threshold:.2});
@@ -617,9 +619,9 @@ const layout = () => {
   const cols = Array.from({length:n}, () => { const c = document.createElement('div'); c.className = 'col'; return c; });
   const hgt = new Array(n).fill(0);
   W.forEach((p,k) => {
-    const cid = CASE[p.id], cov = filter==='all' && COVER[cid], el = cov ? covers[cid] : tileEls[k];
-    if(filter!=='all' && !inCat(p,filter)) return;
-    if(filter==='all' && (p.only || (cov && cols.some(c => c.contains(el))))) return;
+    if(!inTab(p,filter)) return;
+    const cid = CASE[p.id], cov = grouped(p,filter) && COVER[cid], el = cov ? covers[cid] : tileEls[k];
+    if(cov && cols.some(c => c.contains(el))) return;
     let m = 0; for(let c=1;c<n;c++) if(hgt[c] < hgt[m] - 0.05) m = c;
     if(p.under){ const u = cols.findIndex(c => c.querySelector(`[data-open="${p.under}"]`)); if(u >= 0) m = u; }
     cols[m].append(el); hgt[m] += (cov ? cov.h/cov.w : (p.th||p.h)/(p.tw||p.w)) + (CASE[p.id] ? 0.35 : 0.25);
@@ -628,8 +630,7 @@ const layout = () => {
 };
 const gridObs = new ResizeObserver(() => { const w = grid.clientWidth; const n = w >= 940 ? 3 : w >= 560 ? 2 : 1; if(n !== nCols) layout(); });
 
-const counts = W.reduce((a,p)=>((p.cats||[p.cat]).forEach(k=>a[k]=(a[k]||0)+1),a),{});
-tabs.innerHTML = [['all','All',W.filter(inAll).length+Object.keys(COVER).length],...Object.entries(CATS).map(([k,v])=>[k,v,counts[k]||0])]
+tabs.innerHTML = [['all','All',tabCount('all')],...Object.entries(CATS).map(([k,v])=>[k,v,tabCount(k)])]
   .map(([k,v,n],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${v}<small>${n}</small></button>`).join('');
 let filter = 'all';
 const applyFilter = f => {
@@ -642,7 +643,7 @@ applyFilter(filter);
 gridObs.observe(grid);
 
 let cur = -1, seq = W, lastFocus = null;
-const list = () => W.filter(p => filter==='all' ? inAll(p) : inCat(p,filter));
+const list = () => W.filter(p => inTab(p,filter) && !grouped(p,filter));
 /* films stream from the official MSFTSrep YouTube channel: they play in place on the site, or open YouTube in the draft preview */
 const canEmbed = /(^|\.)maliktrips\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const film = m => `<figure class="film"><a class="fp" data-yt="${esc(m.yt)}" data-t="${esc(m.l)}" href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener" aria-label="Play ${esc(m.l)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"></a><figcaption><span>${esc(m.l)}</span><a href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>`;
