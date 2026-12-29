@@ -60,6 +60,9 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .tile .ph{overflow:hidden;background:var(--card);border-radius:4px}
 .tile img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .tile:hover img{transform:scale(1.025)}
+.tile .ph.vid{position:relative}
+.tile .ph.vid::after{content:"";position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10-6.5z' fill='%23fff'/%3E%3C/svg%3E")}
+.view .pic video{width:min(100%,960px);max-height:82vh;height:auto;background:#000}
 .tile h3{font-size:17px;font-weight:600;margin:12px 0 2px}
 .tile p{margin:0;color:var(--soft);font-size:14px}
 .tile.hide{display:none}
@@ -143,7 +146,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 @media(max-width:520px){
   .nav a{font-size:12px;letter-spacing:.06em}
   .bio{font-size:13px}
-  .tabs button{font-size:12.5px;min-height:32px;padding:0 2px;white-space:nowrap;flex:none}
+  .tabs button{font-size:11.5px;min-height:32px;padding:0 1px;white-space:nowrap;flex:none}
   .tabs button+button::before{margin-right:4px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
 }
@@ -407,7 +410,7 @@ const LINKS = [{t:'LinkedIn',u:'https://www.linkedin.com/in/malik-walton-b437a11
 
 const inCat = (p,f) => (p.cats||[p.cat]).includes(f);
 const CASE = {'perfect-day':'luisaviaroma','nb-msftsrep-digital':'new-balance','wheatpaste':'new-balance'};
-const CATS = {apparel:'Apparel', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
+const CATS = {apparel:'Apparel', ads:'Ads', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
  {id:'vision-merch',only:'apparel',t:'Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
   d:'Tour tee and hoodie for JADEN\u2019s Vision Tour: A North American Journey. The tee stacks the tour dates, and the hoodie leaves a blank box for the wearer to write their name and a note to their future self.'},
@@ -428,9 +431,12 @@ const W = [
  {id:'nb-tokyo-lookbook',t:'0.01 New Balance Lookbook',c:'New Balance x MSFTSrep',cat:'apparel',r:'Styling, casting, photography, production',w:1290,h:1286,
   more:[{src:'img/nb-white-la-f.webp',w:1125,h:1396,alt:'JADEN in white 0.01 sneakers and an MSFTSrep graphic tee under a Los Angeles bridge, shot on film by 490tx'},{src:'img/nb-white-skate-f.webp',w:1036,h:1295,alt:'A skater kickflips beside a model in MSFTSrep apparel and white 0.01 sneakers under a Los Angeles freeway'},{src:'img/msftsrep-bts-f.webp',w:1082,h:1600,alt:'Film photo from the 0.01 shoot: the crew in MSFTSrep apparel between takes, with Jaden filming'}],
   d:'Nine looks pairing the 0.01 sneaker with MSFTSrep apparel, cast and shot on the street. Plus JADEN in the white 0.01s around the LA bridges (shot on film by 490tx) and behind the scenes from the shoot.'},
- {id:'nb-movie',t:'0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',r:'Associate Creative Director',w:1600,h:1200,
+ {id:'nb-movie',t:'0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Associate Creative Director',w:1600,h:1200,
   more:[{src:'img/nb-movie-runway-f.webp',w:1600,h:1200,alt:'Title card “The Runway”: a model walks a curved concrete ramp beside a train yard'},{src:'img/nb-movie-bodybuilder-f.webp',w:1600,h:1200,alt:'Title card “The Bodybuilder”: an athlete in 0.01 sneakers kneels on a gym bench'}],
   d:'Six campaign videos for the 0.01 launch, each following a different character in the shoe, like The Designer, The Runway and The Bodybuilder.'},
+ {id:'msftsrep-skate-spots',t:'MSFTSrep Skate Spots',c:'MSFTSrep',cat:'ads',r:'Short-form video, edit',vid:'img/spots/skate-subway.mp4',w:960,h:720,
+  more:[{vid:'img/spots/skate-stairs.mp4',src:'img/spots/skate-stairs.webp',w:640,h:480,alt:'MSFTSrep skate spot: a fisheye shot of a skater clearing a stair rail, with the MSFTSrep script logo'}],
+  d:'Two short black and white video spots for MSFTSrep, one trick each: a subway station flatground clip and a fisheye stair gap, both closing on the script logo.'},
  {id:'harper-mcm',t:'HARPER x MCM Luggage',c:'HARPER Collective x MCM',cat:'fashion',r:'Campaign lead, product photography',w:1479,h:1600,
   more:[{src:'img/harper-mcm-single-f.webp',w:1479,h:1600,alt:'A single black HARPER x MCM suitcase with cognac MCM handles'},{src:'img/harper-mcm-open-f.webp',w:1479,h:1600,alt:'An open HARPER x MCM suitcase showing the MCM monogram lining and orange straps'}],
   d:'Product photography for the HARPER Collective x MCM luggage set: the full trio, a single case, and the monogram interior.'},
@@ -438,18 +444,23 @@ const W = [
   d:'Mobile site for the CTV3 Day Trippers Edition release, built around hand-cut collage.'},
  {id:'ui-fw21',ui:1,t:'MSFTSrep FW21 UI Redesign',c:'MSFTSrep',cat:'fashion',sub:'Creative Lead for MSFTSrep',r:'Creative Lead, UI redesign',w:720,h:984,fw:720,fh:1216,
   d:'Redesign of the MSFTSrep mobile storefront for Fall/Winter 2021: campaign hero into a collage-style shop grid.'},
- {id:'wheatpaste',t:'0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',r:'Global Brand Director',w:1536,h:2048,
+ {id:'msftsrep-accessories',t:'MSFTSrep Accessories Ads',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Product campaign, 2023',w:874,h:1088,
+  more:[{src:'img/spots/belt-block.webp',w:874,h:1088,alt:'MSFTSrep belt strapped to a cinder block with barbed wire'},{src:'img/spots/belt-fence.webp',w:874,h:1088,alt:'MSFTSrep belt hanging from a barbed wire fence'},{src:'img/spots/necklace.webp',w:874,h:1088,alt:'MSFTSrep logo necklace on a plain light background'},{src:'img/spots/necklace-hand.webp',w:874,h:1088,alt:'MSFTSrep necklace held forward on a thumb, backlit'},{src:'img/spots/bracelet-can.webp',w:874,h:1088,alt:'MSFTSrep beaded bracelet wrapped around a spray can'},{src:'img/spots/bracelet-tracks.webp',w:874,h:1088,alt:'MSFTSrep bracelet on a tattooed wrist beside train tracks'},{src:'img/spots/bracelet-fists.webp',w:874,h:1088,alt:'Three fists together wearing MSFTSrep bracelets'}],
+  d:'Product ads for the MSFTSrep belt, necklace and bracelet, released December 2023. Shot around the hardware of the street: barbed wire, cinder block, spray cans and train tracks.'},
+ {id:'wheatpaste',t:'0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Global Brand Director',w:1536,h:2048,
   d:'10,000+ 72\u201d wheatpaste posters across New York and Los Angeles for the 0.01 launch, photographed in the wild.'},
- {id:'msftsrep-global-launch',t:'MSFTSrep Global Retail Launch Flyers',c:'MSFTSrep',cat:'fashion',r:'Campaign design',w:2166,h:1802,
+ {id:'nb-nyc-flyer',t:'0.01 Launch NYC Flyer',c:'New Balance x MSFTSrep',cat:'ads',cats:['ads','fashion'],r:'Campaign design',w:1080,h:1350,
+  d:'Flyer for the 0.01 launch in New York on Thursday, April 25: a shredded MSFTSrep hoodie caught on razor wire.'},
+ {id:'msftsrep-global-launch',t:'MSFTSrep Global Retail Launch Flyers',c:'MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Campaign design',w:2166,h:1802,
   d:'Launch flyers for the MSFTSrep global retail rollout.'},
  {id:'coachella-rebirth',t:'Rebirth',c:'Coachella x TRASHed',cat:'music',r:'Headlining artist, 2022',w:1200,h:1715,
   more:[{src:'img/coachella-lineup-f.webp',w:1182,h:857,alt:'Coachella x TRASHed Art of Recycling 2022 headlining artists poster, with Malik Trips circled in red'}],
   d:'Original digital illustration on sustainability, shown at Coachella 2022 as one of the headlining artists in the Art of Recycling showcase.'},
  {id:'msftsrep-brand-guidelines',t:'MSFTSrep Brand Guidelines',sub:'Global Brand Director',c:'MSFTSrep',cat:'fashion',r:'Global Brand Director',w:2443,h:1623,
   d:'Sample spreads from the MSFTSrep brand guidelines: logo use, typography and imagery.'},
- {id:'nb-msftsrep-digital',t:'0.01 Short-Form Video Strategy + Edit',c:'New Balance x MSFTSrep',cat:'fashion',r:'Short-form video strategy, edit',w:1200,h:919,
+ {id:'nb-msftsrep-digital',t:'0.01 Short-Form Video Strategy + Edit',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Short-form video strategy, edit',w:1200,h:919,
   d:'Short-form video strategy and edit for the New Balance x MSFTSrep 0.01 release.'},
- {id:'perfect-day',t:'“The Perfect Day” In-Store Launch Flyers',c:'LUISAVIAROMA x MSFTSrep',cat:'fashion',r:'Lead Creative Producer',w:1092,h:1545,
+ {id:'perfect-day',t:'“The Perfect Day” In-Store Launch Flyers',c:'LUISAVIAROMA x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Lead Creative Producer',w:1092,h:1545,
   d:'Trippy Summer Store flyers for The Perfect Day in-store launch.'},
  {id:'like-a-star',t:'Like A Star',c:'Raury',cat:'music',r:'Cover art',w:829,h:872,
   d:'Artwork for Raury’s Like A Star.'},
@@ -461,7 +472,7 @@ const W = [
   d:'Apparel and graphic design for HIGH SEASON.'},
  {id:'msftsrep-fw22-zine',t:'MSFTSrep FW22 Zine + Selects',c:'MSFTSrep',cat:'art',cats:['art','apparel'],under:'high-season',r:'Zine, art direction',w:1600,h:1155,
   d:'The first Mystery School zine, made for the MSFTSrep \u201cMystery School\u201d Fall/Winter 2022 collection: the cover in hand, with selected pages on Jekyll Island, cymatics and the electric mind.'},
- {id:'thrasher',t:'Thrasher Magazine Print, 2019 + 2022',c:'Thrasher x MSFTSrep',cat:'apparel',cats:['apparel','fashion'],r:'Print campaign',w:1200,h:1543,tw:2740,th:1220,
+ {id:'thrasher',t:'Thrasher Magazine Print, 2019 + 2022',c:'Thrasher x MSFTSrep',cat:'apparel',cats:['apparel','fashion','ads'],r:'Print campaign',w:1200,h:1543,tw:2740,th:1220,
   more:[{src:'img/thrasher-2022-spread-gap-f.webp',w:2000,h:1262,alt:'2022 MSFTSrep spread in Thrasher: a skater tre flips down campus steps on one page, a model in a pyramid hat and Hydrogen Wave Function hoodie stands in a skatepark on the other'}],
   d:'Two MSFTSrep print placements in Thrasher Magazine. 2019: a full-page boardslide in the I LOVE YOU / TI AMO tee. 2022: a two-page spread pairing a black and white tre flip with a color portrait in the pyramid hat and Hydrogen Wave Function hoodie.'},
  {id:'cosmic-pomegranate',t:'Cosmic Pomegranate Logotype',c:'Nik Dodani',cat:'art',r:'Logotype',w:1821,h:1038,
@@ -477,7 +488,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const grid = $('#grid'), tabs = $('#tabs'), view = $('#view');
 
 const tiles = W.map(p => `<button class="tile" data-open="${p.id}" data-cat="${p.cat}">
-  <div class="ph"><img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy"></div>
+  <div class="ph${p.vid?' vid':''}"><img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy"></div>
   <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
@@ -516,6 +527,9 @@ gridObs.observe(grid);
 
 let cur = -1, lastFocus = null;
 const list = () => W.filter(p => filter==='all' ? !p.only : inCat(p,filter));
+const media = (m,first) => m.vid
+  ? `<video src="${esc(m.vid)}" poster="${esc(m.src)}" width="${m.w}" height="${m.h}" aria-label="${esc(m.alt)}" controls playsinline loop ${first?'autoplay muted':'preload="none"'}></video>`
+  : `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}"${first?'':' loading="lazy"'}>`;
 const show = id => {
   const L = list(); let i = L.findIndex(p=>p.id===id);
   const p = i<0 ? W.find(p=>p.id===id) : L[i];
@@ -523,7 +537,7 @@ const show = id => {
   const seq = i<0 ? W : L; if(i<0) i = W.indexOf(p);
   cur = i;
   if(p.ui){ $('#vpic').innerHTML = `<div class="stackv"><div class="phone"><div class="scr" tabindex="0"><img src="img/${p.id}-f.webp" alt="${esc(p.c+', '+p.t)}" width="${p.fw}" height="${p.fh}"></div></div></div>`; $('#vpic').scrollTop = 0; } else
-  $('#vpic').innerHTML = `<div class="stackv"><img src="img/${p.id}-f.webp" alt="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}">` + (p.more||[]).map(m=>`<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy">`).join('') + `</div>`;
+  $('#vpic').innerHTML = `<div class="stackv">${media({vid:p.vid,src:`img/${p.id}-f.webp`,alt:p.c+', '+p.t,w:p.w,h:p.h},true)}${(p.more||[]).map(m=>media(m)).join('')}</div>`;
   $('#vpic').scrollTop = 0;
   $('#vk').textContent = CATS[p.cat];
   $('#vt').textContent = p.t;
@@ -535,7 +549,7 @@ const show = id => {
   if(location.hash !== '#'+p.id) history.replaceState(null,'','#'+p.id);
 };
 const close = (keepHash) => {
-  view.classList.remove('open'); document.body.style.overflow='';
+  view.classList.remove('open'); $('#vpic').querySelectorAll('video').forEach(v=>v.pause()); document.body.style.overflow='';
   if(!keepHash) history.replaceState(null,'','#work'); if(lastFocus) lastFocus.focus();
 };
 const step = d => { const L = list().length ? list() : W; const p = L[(cur+d+L.length)%L.length]; show(p.id); };
@@ -551,7 +565,7 @@ document.addEventListener('keydown', e => {
   if(e.key==='ArrowLeft') step(-1);
 });
 let sx = null;
-$('#vpic').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
+$('#vpic').addEventListener('touchstart', e => { sx = e.target.closest('video') ? null : e.touches[0].clientX; }, {passive:true});
 $('#vpic').addEventListener('touchend', e => { if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>60) step(dx<0?1:-1); sx=null; });
 
 const PAGES = ['case-studies','resume']; const SUB = {luisaviaroma:'case-studies','new-balance':'case-studies',samsung:'case-studies'};
