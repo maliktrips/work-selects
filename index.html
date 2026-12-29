@@ -130,7 +130,8 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 28px;margin:0 auto 34px;max-width:1100px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts dt{color:var(--mint);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.facts dd{margin:0;color:#cfd5d3;font-size:15px}
 .slides{display:grid;gap:clamp(14px,2vw,26px)}.slide{margin:0}.slide img{width:100%;height:auto;border-radius:6px;background:var(--card)}
-.cs{padding-top:12px}.cs+.cs{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}.wild{margin-top:clamp(32px,4vw,56px)}.wild .rh{text-align:center;border:0}.wildgrid{display:flex;gap:12px}.wildgrid figure{margin:0;flex:var(--r) 1 0;min-width:0}.wildgrid img{width:100%;height:auto;border-radius:4px;display:block}
+.cs{padding-top:12px}.cs+.cs{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}.wild{margin-top:clamp(32px,4vw,56px)}.wild .rh{text-align:center;border:0}.wildgrid{display:flex;gap:12px}.shopgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.shopgrid figure{margin:0;grid-column:span 2}.shopgrid .l{grid-column:span 3}.shopgrid img{display:block;width:100%;height:auto;border-radius:4px}@media(max-width:700px){.shopgrid{gap:8px}.shopgrid figure{grid-column:span 3}.shopgrid .hero,.shopgrid .l{grid-column:1/-1}}
+.wildgrid figure{margin:0;flex:var(--r) 1 0;min-width:0}.wildgrid img{width:100%;height:auto;border-radius:4px;display:block}
 @media(max-width:700px){.wildgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wildgrid img{aspect-ratio:3/4;height:auto;object-fit:cover}.wildgrid figure:last-child:nth-child(odd){grid-column:1/-1}.wildgrid figure:last-child:nth-child(odd) img{aspect-ratio:3/2}}
 .pressbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1000px;margin:0 auto}.pressbox img{width:100%;height:auto;border-radius:4px}
 .pressbox blockquote{margin:0}.pressbox .pub{font-family:'Old English Text MT','UnifrakturMaguntia',Georgia,serif;font-size:26px;margin:0 0 6px}.pressbox .hl{font-size:22px;font-weight:600;margin:0 0 16px}.pressbox p{font-size:17px;color:#cfd5d3;margin:0 0 14px;font-family:Georgia,'Times New Roman',serif}.pressbox cite{color:var(--soft);font-size:14px;font-style:normal}
@@ -351,10 +352,24 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
       </div>
       <figcaption class="rp-cap">The films and the online store, told as one story</figcaption>
     </figure>
+    <figure class="slide rollout" aria-labelledby="fw-sel">
+      <div class="rp">
+        <div class="rp-bar"><span>Rollout · Selfridges</span><span>MSFTSrep FW21</span></div>
+        <p class="rp-intro" id="fw-sel">The collection on the shop floor at Selfridges, set against chain-link fence, steel rails and large prints from the campaign shoot.</p>
+        <div class="shopgrid">
+          <figure class="p hero"><img src="img/sf/floor.webp" srcset="img/sf/floor-s.webp 640w, img/sf/floor.webp 1200w" sizes="(max-width:700px) 100vw, 380px" width="1200" height="1600" alt="The MSFTSrep shop floor at Selfridges: a mannequin in a purple puffer set, another hanging in flight from the ceiling, and garments on a chain-link fence" loading="lazy"></figure>
+          <figure class="p"><img src="img/sf/racks.webp" srcset="img/sf/racks-s.webp 640w, img/sf/racks.webp 1200w" sizes="(max-width:700px) 50vw, 380px" width="1200" height="1600" alt="Rolling rails of puffers and hoodies, with skateboards on the fence and campaign photos on the wall" loading="lazy"></figure>
+          <figure class="p"><img src="img/sf/mannequin.webp" srcset="img/sf/mannequin-s.webp 640w, img/sf/mannequin.webp 1200w" sizes="(max-width:700px) 50vw, 380px" width="1200" height="1600" alt="A mannequin in a knit mask and the black printed puffer set beside the escalators" loading="lazy"></figure>
+          <figure class="l"><img src="img/sf/bags.webp" srcset="img/sf/bags-s.webp 800w, img/sf/bags.webp 1600w" sizes="(max-width:700px) 100vw, 560px" width="1600" height="1200" alt="Three printed tote bags on a steel shelf above a rail of the collection" loading="lazy"></figure>
+          <figure class="l"><img src="img/sf/rail.webp" srcset="img/sf/rail-s.webp 800w, img/sf/rail.webp 1600w" sizes="(max-width:700px) 100vw, 560px" width="1600" height="1200" alt="The black printed puffer at the front of a rail signed MSFTSREP" loading="lazy"></figure>
+        </div>
+      </div>
+      <figcaption class="rp-cap">The campaign photos became the walls of the shop</figcaption>
+    </figure>
     <figure class="slide rollout" aria-labelledby="fw-shop">
       <div class="rp">
-        <div class="rp-bar"><span>Rollout · Shop floor</span><span>MSFTSrep FW21</span></div>
-        <p class="rp-intro" id="fw-shop">The collection landed in Tokyo at GR8, with a shop floor layout built around the printed pieces, tailoring and denim.</p>
+        <div class="rp-bar"><span>Rollout · GR8 Tokyo</span><span>MSFTSrep FW21</span></div>
+        <p class="rp-intro" id="fw-shop">In Tokyo, the collection landed at GR8, with a shop floor layout built around the printed pieces, tailoring and denim.</p>
         <div class="pair">
           <figure style="--r:1.4995"><img src="img/gr8-japan-f.webp" width="1600" height="1067" alt="The MSFTSrep shop floor at GR8 in Tokyo: printed puffers and denim on racks, a suited mannequin and the round GR8 sign" loading="lazy"><figcaption>The shop floor at GR8, Tokyo</figcaption></figure>
           <figure style="--r:1.7778"><img src="img/gr8-harajuku-f.webp" width="1600" height="900" alt="A model in an MSFTSrep puffer under the Harajuku street sign in Tokyo" loading="lazy"><figcaption>On the street in Harajuku</figcaption></figure>
@@ -503,7 +518,7 @@ const CASE = {'perfect-day':'luisaviaroma','nb-movie':'new-balance','wheatpaste'
 /* under All, each of these campaigns shows as one tile that opens its full story; the separate pieces stay under the other filters */
 const COVER = {
   'new-balance':{img:'wheatpaste',w:720,h:960,t:'NB 0.01 Campaign',s:'New Balance x MSFTSrep · Films, wheatpaste, launch flyer, short-form video'},
-  fw21:{img:'msftsrep-fw21-films',w:720,h:401,t:'MSFTSrep FW21 Campaign',s:'MSFTSrep · Films, website, GR8 Tokyo shop floor'}};
+  fw21:{img:'msftsrep-fw21-films',w:720,h:401,t:'MSFTSrep FW21 Campaign',s:'MSFTSrep · Films, website, Selfridges and GR8 shop floors'}};
 const CATS = {apparel:'Apparel', ads:'Ads', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
  {id:'vision-merch',only:'apparel',t:'Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
