@@ -89,6 +89,22 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .view .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#000c;color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
 .count{color:var(--soft);font-size:14px}
 
+/* campaigns: pieces that belong together point to one story */
+.tw{margin:0 0 26px}.tw .tile{margin:0}
+.camp{display:inline-flex;align-items:center;min-height:36px;color:var(--mint);font-size:14px;font-weight:500;text-decoration:none}.camp:hover{text-decoration:underline;text-underline-offset:4px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid var(--mint);border-radius:4px;color:var(--mint);font-weight:600;font-size:15px;text-decoration:none;flex:none}.cta[hidden]{display:none}.cta:hover{background:var(--mint);color:#04110e}
+.sibs h3{font-size:14px;font-weight:500;color:var(--soft);margin:0 0 8px}.sibs[hidden]{display:none}
+.sibs div{display:flex;gap:8px}.sibs button{flex:0 1 84px;min-width:0;aspect-ratio:1;padding:0;border:0;border-radius:4px;overflow:hidden;background:var(--card);cursor:pointer}.sibs img{width:100%;height:100%;object-fit:cover;opacity:.8}.sibs button:hover img{opacity:1}
+.filmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}.filmgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.filmgrid .film .fp img{width:100%;height:100%;object-fit:cover}.filmgrid .film .fp::after{width:52px;height:52px;background-size:cover}
+.pair{display:flex;gap:clamp(12px,1.8vw,24px)}.pair figure{margin:0;flex:var(--r) 1 0;min-width:0}.pair img{width:100%;height:auto;border-radius:4px;display:block}.pair figcaption{color:#cfcec8;font-size:15px;padding-top:10px}
+.webrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;justify-content:center}.webrow .phone{margin:0}.phone .scr img{width:100%;display:block}.webrow p{color:#e9e8e2;font-size:clamp(15px,1.4vw,18px);max-width:46ch;margin:0 0 14px}
+.outcome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:clamp(28px,4vw,52px) 0 0;padding:0;list-style:none;text-align:center}.outcome b{display:block;font-size:clamp(30px,4.6vw,58px);line-height:1.05;font-weight:600;letter-spacing:-.02em}.outcome span{color:var(--soft);font-size:15px}
+.nextc{display:none}.solo .nextc{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);padding-top:18px;border-top:1px solid var(--line)}.nextc a{color:var(--mint);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}.nextc a:hover{text-decoration:underline;text-underline-offset:4px}
+.solo .cs.cs{margin-top:0;padding-top:12px;border-top:0}.cs[hidden]{display:none}
+@media(max-width:800px){.filmgrid,.filmgrid.two{grid-template-columns:1fr}.pair{flex-direction:column}.webrow{grid-template-columns:1fr;justify-items:center}}
+@media(max-width:560px){.outcome{grid-template-columns:1fr;gap:20px}}
+
 /* docs, contact */
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .doc{border:1px solid var(--line);border-radius:6px;padding:26px;background:var(--card);display:flex;flex-direction:column;gap:12px}
@@ -145,17 +161,18 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 @media(max-width:900px){
   .view{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .view aside{border-left:0;border-top:1px solid var(--line);max-height:42vh;padding:18px}
-  .view .desc{font-size:15px}
+  .view .desc{font-size:15px;order:1}.view .sibs{order:2}.view .nav2{order:3}
 }
 @media(max-width:760px){
 }
 @media(max-width:520px){
-  .nav a{font-size:12px;letter-spacing:.06em}
+  .nav a{font-size:12px;letter-spacing:.05em;padding:10px 4px}.nav .xl{display:none}
   .bio{font-size:13px}
   .tabs button{font-size:11.5px;min-height:32px;padding:0 1px;white-space:nowrap;flex:none}
   .tabs button+button::before{margin-right:4px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
 }
+@media(max-width:380px){.nav{gap:0}.nav a{font-size:11px;letter-spacing:.03em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -167,7 +184,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <a href="#work">WORK</a>
     <a href="#resume">RÉSUMÉ</a>
     <a href="#case-studies">CASE STUDIES</a>
-    <a href="/landing/">EXPAND</a>
+    <a href="/landing/" aria-label="Explore the universe"><span class="xl">EXPLORE&nbsp;</span>THE UNIVERSE</a>
   </nav>
 </div></header>
 
@@ -253,6 +270,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
         <figcaption class="rp-cap">One location, one day, two campaigns</figcaption>
       </figure>
     </section>
+    <nav class="nextc" aria-label="More campaigns"><a href="#case-studies">All case studies</a><a href="#new-balance">Next: New Balance x MSFTSrep 0.01 →</a></nav>
   </article>
   <article class="cs" id="new-balance">
   <h2 class="ptitle cst">New Balance x MSFTSrep<span>“0.01”</span></h2>
@@ -266,12 +284,19 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <figure class="slide"><img src="img/cs/nb-0.webp" srcset="img/cs/nb-0-s.webp 1100w, img/cs/nb-0.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Summary slide: New Balance x MSFTSrep 0.01. Goal, role, scope and channels beside the two 0.01 sneakers on white plinths." loading="lazy"></figure>
     <figure class="slide"><img src="img/cs/nb-1.webp" srcset="img/cs/nb-1-s.webp 1100w, img/cs/nb-1.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Concept: black and white mood board around skate culture. Led creative development with executive leadership and the New Balance team; built the visual world around skate culture and subverted urban aesthetics; translated direction into a production plan for the bi-coastal launch." loading="lazy"></figure>
     <figure class="slide"><img src="img/cs/nb-2.webp" srcset="img/cs/nb-2-s.webp 1100w, img/cs/nb-2.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Systems: Instagram content guide, shot list, and brand and photography guidelines. They kept every team aligned through last-minute casting changes." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/nb-3.webp" srcset="img/cs/nb-3-s.webp 1100w, img/cs/nb-3.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture results: wheatpaste poster, Jaden Smith campaign photo with skateboard, launch event invite and film stills. 10,000+ wheatpaste posters across NYC and LA and 6.2M+ Instagram accounts reached in 3 days." loading="lazy"></figure>
   </div>
+    <figure class="slide rollout" aria-labelledby="nb-films">
+      <div class="rp">
+        <div class="rp-bar"><span>Capture · Films</span><span>NB <sup>x</sup> MSFTSrep 0.01</span></div>
+        <p class="rp-intro" id="nb-films">Six films, each putting the shoe on a different character. Press play to watch.</p>
+        <div class="filmgrid" data-films="nb-movie" data-first="7gbnkSpasdg"></div>
+      </div>
+      <figcaption class="rp-cap">One shoe, seen through a designer, an artist, an architect, a bodybuilder and a runway</figcaption>
+    </figure>
     <figure class="slide rollout" aria-labelledby="nb-roll">
       <div class="rp">
         <div class="rp-bar"><span>Rollout · Wheatpaste</span><span>NB <sup>x</sup> MSFTSrep 0.01</span></div>
-        <p class="rp-intro" id="nb-roll">The posters from the Capture Results slide, as they ran on the street: part of the 10,000+ 72” wheatpaste run across New York and Los Angeles for the 0.01 launch.</p>
+        <p class="rp-intro" id="nb-roll">The posters as they ran on the street: part of the 10,000+ 72” wheatpaste run across New York and Los Angeles.</p>
           <div class="wildgrid">
       <figure style="--r:0.7500"><img src="img/wp/nyc-skater-t.webp" srcset="img/wp/nyc-skater-t-420.webp 420w, img/wp/nyc-skater-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="A skater walks past a New York wall covered in 0.01 wheatpaste posters" loading="lazy"></figure>
       <figure style="--r:0.8000"><img src="img/wp/big-homie-t.webp" srcset="img/wp/big-homie-t-420.webp 420w, img/wp/big-homie-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="900" alt="Black and white close-up of “The Big Homie” poster among graffiti" loading="lazy"></figure>
@@ -282,6 +307,51 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
       </div>
       <figcaption class="rp-cap">10,000+ wheatpaste posters took the 0.01 campaign onto the streets of NYC + LA</figcaption>
     </figure>
+    <figure class="slide rollout" aria-labelledby="nb-feed">
+      <div class="rp">
+        <div class="rp-bar"><span>Rollout · Launch + feed</span><span>NB <sup>x</sup> MSFTSrep 0.01</span></div>
+        <p class="rp-intro" id="nb-feed">The same black and white world went onto the launch invite and into short-form video.</p>
+        <div class="pair">
+          <figure style="--r:0.8"><img src="img/nb-nyc-flyer-f.webp" width="1080" height="1350" alt="0.01 Launch NYC flyer: a shredded MSFTSrep hoodie caught on razor wire, Thursday, April 25" loading="lazy"><figcaption>The New York launch invite, April 25</figcaption></figure>
+          <figure style="--r:1.3058"><img src="img/nb-msftsrep-digital-f.webp" width="1200" height="919" alt="Three black and white reels with 261K, 292K and 483K plays" loading="lazy"><figcaption>Three reels: 261K, 292K and 483K plays</figcaption></figure>
+        </div>
+      </div>
+      <figcaption class="rp-cap">One look, from the invite to the feed</figcaption>
+    </figure>
+  <div class="slides" style="margin-top:clamp(14px,2vw,26px)">
+    <figure class="slide"><img src="img/cs/nb-3.webp" srcset="img/cs/nb-3-s.webp 1100w, img/cs/nb-3.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture results: wheatpaste poster, Jaden Smith campaign photo with skateboard, launch event invite and film stills. 10,000+ wheatpaste posters across NYC and LA and 6.2M+ Instagram accounts reached in 3 days." loading="lazy"></figure>
+  </div>
+    <ul class="outcome" aria-label="Results"><li><b>10,000+</b><span>72” posters across NYC and LA</span></li><li><b>6.2M+</b><span>Instagram accounts reached in 3 days</span></li><li><b>483K</b><span>plays on the top reel</span></li></ul>
+    <nav class="nextc" aria-label="More campaigns"><a href="#case-studies">All case studies</a><a href="#fw21">Next: MSFTSrep Fall/Winter 2021 →</a></nav>
+  </article>
+  <article class="cs" id="fw21">
+  <h2 class="ptitle cst">MSFTSrep Fall/Winter 2021<span>“Untitled”</span></h2>
+    <dl class="facts">
+      <div><dt>Goal</dt><dd>Launch the Fall/Winter 2021 collection with one look across film, web and social.</dd></div>
+      <div><dt>Role</dt><dd>Creative Producer. Creative Lead, UI redesign.</dd></div>
+      <div><dt>Scope</dt><dd>Joint launch strategy with Selfridges &amp; Co., casting, lifestyle photography, campaign video, mobile storefront.</dd></div>
+      <div><dt>Channels</dt><dd>YouTube films, msftsrep.com, social, Selfridges &amp; Co.</dd></div>
+    </dl>
+    <figure class="slide rollout" aria-labelledby="fw-films">
+      <div class="rp">
+        <div class="rp-bar"><span>Capture · Films</span><span>MSFTSrep FW21</span></div>
+        <p class="rp-intro" id="fw-films">The collection was told as a two-part film, shot in black and white across the city. Press play to watch.</p>
+        <div class="filmgrid two" data-films="msftsrep-fw21-films"></div>
+      </div>
+      <figcaption class="rp-cap">The films set the look: black and white, moving through the city</figcaption>
+    </figure>
+    <figure class="slide rollout" aria-labelledby="fw-web">
+      <div class="rp">
+        <div class="rp-bar"><span>Rollout · Web</span><span>MSFTSrep FW21</span></div>
+        <div class="webrow">
+          <div class="phone"><div class="scr" tabindex="0" role="group" aria-label="MSFTSrep mobile storefront, scrollable"><img src="img/ui-fw21-f.webp" width="720" height="1216" alt="MSFTSrep Fall/Winter 2021 mobile storefront: black and white campaign photo over a collage-style shop grid" loading="lazy"></div></div>
+          <div><p id="fw-web">The storefront lives in the same world as the films. A black and white campaign photo opens the page, then the shop breaks into a collage of product, street photos and hand-drawn marks.</p></div>
+        </div>
+      </div>
+      <figcaption class="rp-cap">The film and the store, told as one story</figcaption>
+    </figure>
+    <ul class="outcome" aria-label="Results"><li><b>315,000+</b><span>YouTube views on the launch videos</span></li><li><b>70%+</b><span>sell-through</span></li><li><b>10+</b><span>people led across photo and video</span></li></ul>
+    <nav class="nextc" aria-label="More campaigns"><a href="#case-studies">All case studies</a><a href="#luisaviaroma">Next: LUISAVIAROMA “The Perfect Day” →</a></nav>
   </article>
 </div></section>
 
@@ -400,7 +470,8 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <h2 id="vt"></h2>
     <dl id="vd"></dl>
     <p class="desc" id="vdesc"></p>
-    <a class="btn pri" id="vcs" hidden>Read the case study →</a>
+    <a class="cta" id="vcs" hidden>See the full campaign →</a>
+    <div class="sibs" id="vsib" hidden><h3>Also in this campaign</h3><div></div></div>
     <div class="nav2">
       <button class="btn" id="vp">← Previous</button>
       <button class="btn" id="vn">Next →</button>
@@ -415,7 +486,8 @@ const EMAIL = 'maliktrips@gmail.com';
 const LINKS = [{t:'LinkedIn',u:'https://www.linkedin.com/in/malik-walton-b437a1125'},{t:'Instagram',u:'https://instagram.com/maliktrips'}];
 
 const inCat = (p,f) => (p.cats||[p.cat]).includes(f);
-const CASE = {'perfect-day':'luisaviaroma','nb-msftsrep-digital':'new-balance','wheatpaste':'new-balance'};
+/* which campaign story each piece belongs to */
+const CASE = {'perfect-day':'luisaviaroma','nb-movie':'new-balance','wheatpaste':'new-balance','nb-nyc-flyer':'new-balance','nb-msftsrep-digital':'new-balance','msftsrep-fw21-films':'fw21','ui-fw21':'fw21'};
 const CATS = {apparel:'Apparel', ads:'Ads', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
  {id:'vision-merch',only:'apparel',t:'Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
@@ -492,11 +564,11 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const grid = $('#grid'), tabs = $('#tabs'), view = $('#view');
 
-const tiles = W.map(p => `<button class="tile" data-open="${p.id}" data-cat="${p.cat}">
+const tiles = W.map(p => `<div class="tw"><button class="tile" data-open="${p.id}" data-cat="${p.cat}">
   <div class="ph${(p.vid||p.yt)&&!p.loop?' vid':''}">${p.loop
     ? `<video class="lp" src="${esc(p.loop)}" poster="img/${p.id}-t.webp" aria-label="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" muted loop playsinline preload="none"></video>`
     : `<img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy">`}</div>
-  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>`);
+  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
 /* looping tiles play like a GIF, only while on screen */
@@ -515,7 +587,7 @@ const layout = () => {
     if(filter==='all' && p.only) return;
     let m = 0; for(let c=1;c<n;c++) if(hgt[c] < hgt[m] - 0.05) m = c;
     if(p.under){ const u = cols.findIndex(c => c.querySelector(`[data-open="${p.under}"]`)); if(u >= 0) m = u; }
-    cols[m].append(el); hgt[m] += (p.th||p.h)/(p.tw||p.w) + 0.25;
+    cols[m].append(el); hgt[m] += (p.th||p.h)/(p.tw||p.w) + (CASE[p.id] ? 0.35 : 0.25);
   });
   grid.replaceChildren(...cols); nCols = n;
 };
@@ -538,11 +610,12 @@ let cur = -1, lastFocus = null;
 const list = () => W.filter(p => filter==='all' ? !p.only : inCat(p,filter));
 /* films stream from the official MSFTSrep YouTube channel: they play in place on the site, or open YouTube in the draft preview */
 const canEmbed = /(^|\.)maliktrips\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const film = m => `<figure class="film"><a class="fp" data-yt="${esc(m.yt)}" data-t="${esc(m.l)}" href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener" aria-label="Play ${esc(m.l)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}"></a><figcaption><span>${esc(m.l)}</span><a href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>`;
-$('#vpic').addEventListener('click', e => {
+const film = m => `<figure class="film"><a class="fp" data-yt="${esc(m.yt)}" data-t="${esc(m.l)}" href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener" aria-label="Play ${esc(m.l)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"></a><figcaption><span>${esc(m.l)}</span><a href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>`;
+const stopFilms = () => document.querySelectorAll('.film iframe').forEach(f => { f.previousElementSibling.hidden = false; f.remove(); });
+document.addEventListener('click', e => {
   const a = e.target.closest('.fp'); if(!a || !canEmbed || e.metaKey || e.ctrlKey) return;
   e.preventDefault();
-  document.querySelectorAll('#vpic iframe').forEach(f => { f.previousElementSibling.hidden = false; f.remove(); });
+  stopFilms();
   const f = document.createElement('iframe');
   f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
   f.title = a.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -551,6 +624,10 @@ $('#vpic').addEventListener('click', e => {
 const media = (m,first) => m.yt ? film(m) : m.vid
   ? `<video src="${esc(m.vid)}" poster="${esc(m.src)}" width="${m.w}" height="${m.h}" aria-label="${esc(m.alt)}" controls playsinline loop ${first?(matchMedia('(prefers-reduced-motion:reduce)').matches?'muted':'autoplay muted'):'preload="none"'}></video>`
   : `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}"${first?'':' loading="lazy"'}>`;
+document.querySelectorAll('[data-films]').forEach(el => { const p = W.find(p => p.id===el.dataset.films);
+  const all = [{yt:p.yt,l:p.l,src:`img/${p.id}-f.webp`,alt:p.c+', '+p.l},...p.more], lead = all.findIndex(m => m.yt===el.dataset.first);
+  if(lead>0) all.unshift(...all.splice(lead,1));
+  el.innerHTML = all.map(film).join(''); });
 const show = id => {
   const L = list(); let i = L.findIndex(p=>p.id===id);
   const p = i<0 ? W.find(p=>p.id===id) : L[i];
@@ -565,12 +642,15 @@ const show = id => {
   $('#vd').innerHTML = `<dt>Client</dt><dd>${esc(p.c)}</dd><dt>Role</dt><dd>${esc(p.r)}</dd>`;
   $('#vdesc').textContent = p.d;
   const cs = CASE[p.id]; $('#vcs').hidden = !cs; if(cs) $('#vcs').href = '#'+cs;
+  const sib = cs ? W.filter(q => CASE[q.id]===cs && q.id!==p.id) : [];
+  $('#vsib').hidden = !sib.length;
+  $('#vsib div').innerHTML = sib.map(q => `<button data-open="${q.id}" aria-label="${esc(q.t)}" title="${esc(q.t)}"><img src="img/${q.id}-t.webp" alt=""></button>`).join('');
   $('#vc').textContent = `${i+1} of ${seq.length}`;
   if(!view.classList.contains('open')){ lastFocus = document.activeElement; view.classList.add('open'); document.body.style.overflow='hidden'; $('#vx').focus(); }
   if(location.hash !== '#'+p.id) history.replaceState(null,'','#'+p.id);
 };
 const close = (keepHash) => {
-  view.classList.remove('open'); $('#vpic').querySelectorAll('video').forEach(v=>v.pause()); $('#vpic').querySelectorAll('iframe').forEach(f=>{f.previousElementSibling.hidden=false;f.remove();}); document.body.style.overflow='';
+  view.classList.remove('open'); $('#vpic').querySelectorAll('video').forEach(v=>v.pause()); stopFilms(); document.body.style.overflow='';
   if(!keepHash) history.replaceState(null,'','#work'); if(lastFocus) lastFocus.focus();
 };
 const step = d => { const L = list().length ? list() : W; const p = L[(cur+d+L.length)%L.length]; show(p.id); };
@@ -589,19 +669,23 @@ let sx = null;
 $('#vpic').addEventListener('touchstart', e => { sx = e.target.closest('video') ? null : e.touches[0].clientX; }, {passive:true});
 $('#vpic').addEventListener('touchend', e => { if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>60) step(dx<0?1:-1); sx=null; });
 
-const PAGES = ['case-studies','resume']; const SUB = {luisaviaroma:'case-studies','new-balance':'case-studies',samsung:'case-studies'};
+const PAGES = ['case-studies','resume']; const SUB = {luisaviaroma:'case-studies','new-balance':'case-studies',samsung:'case-studies',fw21:'case-studies'};
 const home = $('#top'), foot = document.querySelector('footer');
 const route = () => {
   const h = location.hash.slice(1);
   const pg = PAGES.includes(h) ? h : (SUB[h] || null);
   if(pg && view.classList.contains('open')) close(true);
-  home.hidden = !!pg;
+  home.hidden = !!pg; stopFilms();
+  /* a campaign link shows that one story; the Case Studies tab shows them all */
+  const solo = pg==='case-studies' && h!==pg ? document.getElementById(h).closest('.cs') : null;
+  $('#pg-case-studies').classList.toggle('solo', !!solo);
+  document.querySelectorAll('.cs').forEach(a => a.hidden = !!solo && a!==solo);
   document.querySelectorAll('.page').forEach(el => el.hidden = el.id !== 'pg-'+pg);
   document.querySelectorAll('.nav a').forEach(a => {
     const t = a.getAttribute('href').slice(1);
     a.classList.toggle('on', !!pg && (t===pg || false));
   });
-  if(pg){ if(SUB[h]) requestAnimationFrame(()=>document.getElementById(h).scrollIntoView()); else window.scrollTo(0,0); document.title = 'Malik Trips · ' + ({'case-studies':'Case studies',resume:'Résumé'})[pg]; return; }
+  if(pg){ if(SUB[h] && !(solo && solo.id===h)) requestAnimationFrame(()=>document.getElementById(h).scrollIntoView()); else window.scrollTo({top:0,behavior:'instant'}); document.title = 'Malik Trips · ' + ({'case-studies':'Case studies',resume:'Résumé'})[pg]; return; }
   document.title = 'Malik Trips';
   if(W.some(p=>p.id===h)) { show(h); return; }
   const t = h && document.getElementById(h); if(t) requestAnimationFrame(()=>t.scrollIntoView());
