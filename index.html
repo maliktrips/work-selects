@@ -71,7 +71,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .view .pic video{width:min(100%,960px);max-height:82vh;height:auto;background:#000}
 .tile h3{font-size:17px;font-weight:600;margin:12px 0 2px}
 .tile p{margin:0;color:var(--soft);font-size:14px}
-.tile.hide{display:none}
+.tile.hide{display:none}a.tile{text-decoration:none}
 
 /* viewer */
 .view{position:fixed;inset:0;z-index:50;background:#000;display:none;grid-template-columns:minmax(0,1fr) 360px}
@@ -500,6 +500,10 @@ const LINKS = [{t:'LinkedIn',u:'https://www.linkedin.com/in/malik-walton-b437a11
 const inCat = (p,f) => (p.cats||[p.cat]).includes(f);
 /* which campaign story each piece belongs to */
 const CASE = {'perfect-day':'luisaviaroma','nb-movie':'new-balance','wheatpaste':'new-balance','nb-nyc-flyer':'new-balance','nb-msftsrep-digital':'new-balance','msftsrep-fw21-films':'fw21','ui-fw21':'fw21','gr8-japan':'fw21'};
+/* under All, each of these campaigns shows as one tile that opens its full story; the separate pieces stay under the other filters */
+const COVER = {
+  'new-balance':{img:'wheatpaste',w:720,h:960,t:'0.01 Campaign',s:'New Balance x MSFTSrep · Films, wheatpaste, launch flyer, short-form video'},
+  fw21:{img:'msftsrep-fw21-films',w:720,h:401,t:'Fall/Winter 2021 Campaign',s:'MSFTSrep · Films, website, GR8 Tokyo shop floor'}};
 const CATS = {apparel:'Apparel', ads:'Ads', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
  {id:'vision-merch',only:'apparel',t:'Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
@@ -583,6 +587,10 @@ const tiles = W.map(p => `<div class="tw"><button class="tile" data-open="${p.id
   <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
+const covers = Object.fromEntries(Object.entries(COVER).map(([id,c]) => { const d = document.createElement('div'); d.className = 'tw';
+  d.innerHTML = `<a class="tile cover" href="#${id}"><div class="ph"><img src="img/${c.img}-t.webp" alt="" width="${c.w}" height="${c.h}" loading="lazy"></div><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><span class="camp">See the full campaign →</span></a>`;
+  return [id,d]; }));
+const inAll = p => !p.only && !COVER[CASE[p.id]];
 /* looping tiles play like a GIF, only while on screen */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const loopObs = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if(en.isIntersecting && !calm) v.play().catch(()=>{}); else v.pause(); }), {threshold:.2});
@@ -594,19 +602,19 @@ const layout = () => {
   const cols = Array.from({length:n}, () => { const c = document.createElement('div'); c.className = 'col'; return c; });
   const hgt = new Array(n).fill(0);
   W.forEach((p,k) => {
-    const el = tileEls[k];
+    const cid = CASE[p.id], cov = filter==='all' && COVER[cid], el = cov ? covers[cid] : tileEls[k];
     if(filter!=='all' && !inCat(p,filter)) return;
-    if(filter==='all' && p.only) return;
+    if(filter==='all' && (p.only || (cov && cols.some(c => c.contains(el))))) return;
     let m = 0; for(let c=1;c<n;c++) if(hgt[c] < hgt[m] - 0.05) m = c;
     if(p.under){ const u = cols.findIndex(c => c.querySelector(`[data-open="${p.under}"]`)); if(u >= 0) m = u; }
-    cols[m].append(el); hgt[m] += (p.th||p.h)/(p.tw||p.w) + (CASE[p.id] ? 0.35 : 0.25);
+    cols[m].append(el); hgt[m] += (cov ? cov.h/cov.w : (p.th||p.h)/(p.tw||p.w)) + (CASE[p.id] ? 0.35 : 0.25);
   });
   grid.replaceChildren(...cols); nCols = n;
 };
 const gridObs = new ResizeObserver(() => { const w = grid.clientWidth; const n = w >= 940 ? 3 : w >= 560 ? 2 : 1; if(n !== nCols) layout(); });
 
 const counts = W.reduce((a,p)=>((p.cats||[p.cat]).forEach(k=>a[k]=(a[k]||0)+1),a),{});
-tabs.innerHTML = [['all','All',W.filter(p=>!p.only).length],...Object.entries(CATS).map(([k,v])=>[k,v,counts[k]||0])]
+tabs.innerHTML = [['all','All',W.filter(inAll).length+Object.keys(COVER).length],...Object.entries(CATS).map(([k,v])=>[k,v,counts[k]||0])]
   .map(([k,v,n],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${v}<small>${n}</small></button>`).join('');
 let filter = 'all';
 const applyFilter = f => {
@@ -618,8 +626,8 @@ tabs.addEventListener('click', e => { const b = e.target.closest('button'); if(b
 applyFilter(filter);
 gridObs.observe(grid);
 
-let cur = -1, lastFocus = null;
-const list = () => W.filter(p => filter==='all' ? !p.only : inCat(p,filter));
+let cur = -1, seq = W, lastFocus = null;
+const list = () => W.filter(p => filter==='all' ? inAll(p) : inCat(p,filter));
 /* films stream from the official MSFTSrep YouTube channel: they play in place on the site, or open YouTube in the draft preview */
 const canEmbed = /(^|\.)maliktrips\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const film = m => `<figure class="film"><a class="fp" data-yt="${esc(m.yt)}" data-t="${esc(m.l)}" href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener" aria-label="Play ${esc(m.l)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"></a><figcaption><span>${esc(m.l)}</span><a href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>`;
@@ -641,11 +649,11 @@ document.querySelectorAll('[data-films]').forEach(el => { const p = W.find(p => 
   if(lead>0) all.unshift(...all.splice(lead,1));
   el.innerHTML = all.map(film).join(''); });
 const show = id => {
-  const L = list(); let i = L.findIndex(p=>p.id===id);
-  const p = i<0 ? W.find(p=>p.id===id) : L[i];
+  const p = W.find(p=>p.id===id);
   if(!p) return;
-  const seq = i<0 ? W : L; if(i<0) i = W.indexOf(p);
-  cur = i;
+  /* previous and next follow the visible tiles, or the campaign when the piece belongs to one that is grouped */
+  seq = list(); if(!seq.includes(p)) seq = COVER[CASE[id]] ? W.filter(q => CASE[q.id]===CASE[id]) : W;
+  const i = cur = seq.indexOf(p);
   if(p.ui){ $('#vpic').innerHTML = `<div class="stackv"><div class="phone"><div class="scr" tabindex="0"><img src="img/${p.id}-f.webp" alt="${esc(p.c+', '+p.t)}" width="${p.fw}" height="${p.fh}"></div></div></div>`; $('#vpic').scrollTop = 0; } else
   $('#vpic').innerHTML = `<div class="stackv">${media({vid:p.vid,yt:p.yt,l:p.l,src:`img/${p.id}-f.webp`,alt:p.c+', '+p.t,w:p.w,h:p.h},true)}${(p.more||[]).map(m=>media(m)).join('')}</div>`;
   $('#vpic').scrollTop = 0;
@@ -665,7 +673,7 @@ const close = (keepHash) => {
   view.classList.remove('open'); $('#vpic').querySelectorAll('video').forEach(v=>v.pause()); stopFilms(); document.body.style.overflow='';
   if(!keepHash) history.replaceState(null,'','#work'); if(lastFocus) lastFocus.focus();
 };
-const step = d => { const L = list().length ? list() : W; const p = L[(cur+d+L.length)%L.length]; show(p.id); };
+const step = d => show(seq[(cur+d+seq.length)%seq.length].id);
 
 document.addEventListener('click', e => { const t = e.target.closest('[data-open]'); if(t) show(t.dataset.open); });
 $('#vx').addEventListener('click', () => close());
