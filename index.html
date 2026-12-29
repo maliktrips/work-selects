@@ -149,17 +149,15 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,4vw,56px);align-items:start}
 .rh{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin:30px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .rmain .rh:first-child,.rside .rh:first-child{margin-top:0}
-.job{margin:0 0 26px;padding-bottom:26px;border-bottom:1px solid var(--line)}.job:last-child{border:0;padding-bottom:0}.jt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.jt h3{font-size:20px;line-height:1.2}.job.big h3{font-size:clamp(23px,2.5vw,28px)}.job.big .lead{font-size:clamp(18px,1.8vw,20px)}.jt span{color:var(--soft);font-size:14px;white-space:nowrap}
-.co{color:var(--soft);font-size:14px;margin:4px 0 10px}.job .co b{color:var(--ink);font-weight:600}
-.lead{font-size:17px;line-height:1.45;color:#e6ebe9;margin:0 0 10px;text-wrap:pretty}.lead b{color:var(--mint);font-weight:600}.job li b,.projs li b,.projs p b{color:#fff;font-weight:600}
-.jmore summary{cursor:pointer;color:var(--soft);font-size:14px;width:max-content;padding:4px 0}.jmore summary:hover,.jmore[open] summary{color:var(--mint)}.jmore ul{margin-top:4px}
-.job ul,.projs ul{margin:0;padding-left:18px;color:#aeb6b4;font-size:15px}.job li,.projs li{margin:4px 0}
-.rproj,.rearly{grid-column:1/-1}.rproj .rh,.rearly .rh{margin-top:0}.early{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(22px,3vw,40px)}.early .job{margin:0;padding:0;border:0}.early .jt{display:block}.early .jt span{display:block;margin-top:3px}.early .lead{font-size:16px}.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}.projs .pimg{display:block;margin:-18px -18px 16px}.pimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px 5px 0 0}
+.job{margin:0 0 30px}.jt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.jt h3{font-size:clamp(20px,2vw,22px);line-height:1.25}.jt span{color:var(--soft);font-size:14px;white-space:nowrap}
+.co{color:var(--soft);font-size:14px;margin:2px 0 8px}
+.job ul,.projs ul{margin:0;padding-left:18px;color:#cfd5d3;font-size:15px}.job li,.projs li{margin:4px 0}.job li{margin:6px 0;color:#aeb6b4}.job li b{color:#fff;font-weight:600}
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
 .projs article{border:1px solid var(--line);border-radius:6px;padding:18px;background:var(--card)}.projs h3{font-size:17px}.projs p{margin:0 0 8px;font-size:15px;color:#cfd5d3}.projs .co{color:var(--soft);font-size:13px}.projs a{display:inline-block;margin-top:10px;font-size:14px}
-.nums{list-style:none;margin:0 0 clamp(30px,4vw,46px);padding:22px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;border-block:1px solid var(--line)}.nums b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;margin-bottom:4px}.nums span{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+.nums{list-style:none;margin:0;padding:0;display:grid;gap:14px}.nums b{display:block;font-size:28px;line-height:1.1}.nums span{color:var(--soft);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;color:#cfd5d3}
 .list{color:#cfd5d3;font-size:15px;margin:0}
-@media(max-width:820px){.rgrid{grid-template-columns:minmax(0,1fr)}.rside{order:3}.early{grid-template-columns:1fr}.early .job+.job{border-top:1px solid var(--line);padding-top:22px}.nums{grid-template-columns:1fr 1fr;gap:18px 16px}.nums li:first-child{grid-column:1/-1}.nums li:first-child b{font-size:40px}}
+@media(max-width:820px){.rgrid{grid-template-columns:1fr}}
 @media(max-width:900px){
   .view{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .view aside{border-left:0;border-top:1px solid var(--line);max-height:42vh;padding:18px}
@@ -375,49 +373,87 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <p class="rmeta">Los Angeles, CA · Open to relocation · <a href="mailto:maliktrips@gmail.com">maliktrips@gmail.com</a> · <a href="https://drive.google.com/file/d/1NVQP2vGtkIyOA1BiBptobc1XyoErvAUu/view?usp=drivesdk" target="_blank" rel="noopener">PDF version</a></p>
   </header>
 
-  <ul class="nums" aria-label="By the numbers">
+  <div class="rgrid">
+  <div class="rmain">
+    <h2 class="rh">Experience</h2>
+
+    <article class="job"><div class="jt"><h3>Creative Director &amp; Brand Strategist</h3><span>2024 – present</span></div>
+      <p class="co">World of EPI · multicultural toy company (Walmart, Target, Macy’s)</p>
+      <ul><li><b>Led restructure of the digital brand presence</b> with executive leadership, product and social teams, creating a new brand strategy and expression guidelines</li>
+      <li><b>Developed a character-based content strategy</b>, giving each toy line a distinct voice to strengthen audience connection</li>
+      <li><b>Directed creative and post-production</b> for The Fresh Beats campaign launch</li>
+      <li><b>Introduced live-commerce and engagement strategies</b> to sustain DTC revenue beyond the Q4 peak</li></ul></article>
+
+    <article class="job"><div class="jt"><h3>Global Brand Director</h3><span>2021 – 2024</span></div>
+      <p class="co">MSFTSrep · founded by Jaden Smith</p>
+      <ul><li><b>Led all seasonal campaign storytelling</b> across lookbooks and lifestyle and product photography</li>
+      <li><b>Designed seasonal brand books</b>, integrated marketing decks and retail and e-commerce merchandising guidelines, aligning teams across 30+ global retail locations</li>
+      <li><b>Oversaw displays, signage and shop fixtures</b> in showrooms, the flagship, pop-ups and global retailers including Harrods, Selfridges &amp; Co. and GR8 Japan</li>
+      <li><b>Led international activations and launches</b> with New Balance, Galeries Lafayette and Holt Renfrew, achieving 72% sell-through before end-of-season sales</li>
+      <li><b>Directed PR and marketing</b>: campaign cost approval, influencer partnerships and earned media</li></ul></article>
+
+    <article class="job"><div class="jt"><h3>Creative Campaign Lead</h3><span>2023 – 2024</span></div>
+      <p class="co">HARPER Collective · part-time, concurrent</p>
+      <ul><li><b>Led international, sustainability-driven campaign development</b> and rollout</li>
+      <li><b>Owned creative direction</b>, shoot logistics and post-production workflows</li>
+      <li><b>Curated all front-facing imagery</b> across web and social for a cohesive brand narrative</li></ul></article>
+
+    <article class="job"><div class="jt"><h3>Creative Producer (Global)</h3><span>2020 – 2024</span></div>
+      <p class="co">MSFTSrep</p>
+      <ul><li><b>Owned seasonal campaigns from production to rollout</b>: concept, budget, post-production and performance</li>
+      <li><b>Established the brand’s end-to-end campaign framework</b></li>
+      <li><b>Led creative development</b> across product design, hero campaign visuals and web and social content</li>
+      <li><b>Shot original content</b> on 35mm, VX1000 and Super 8; edited in Adobe Creative Suite</li>
+      <li><b>Directed targeted advertising campaigns</b> in Meta Business Suite</li></ul></article>
+
+    <article class="job"><div class="jt"><h3>Associate Producer</h3><span>2018 – 2020</span></div>
+      <p class="co">MSFTSrep</p>
+      <ul><li><b>Communicated executive directives</b> to production and art teams</li>
+      <li><b>Worked directly with high-profile talent</b> on styling, transportation and on-set production</li>
+      <li><b>Scouted locations and coordinated set flow</b> with models, talent and production teams</li>
+      <li><b>Selected and curated assets</b> supporting each product’s visual narrative across social</li>
+      <li><b>Supported the Creative Director</b> with reference toolkits, camera equipment, set-to-set transit and time-blocking</li></ul></article>
+
+    <article class="job"><div class="jt"><h3>Head of Digital Media</h3><span>2017 – 2020</span></div>
+      <p class="co">MSFTSrep &amp; JADEN Inc.</p>
+      <ul><li><b>Built the brand’s first formal social strategy</b>, growing Instagram followers 107% in 24 months</li>
+      <li><b>Co-created “SYRE Land”</b>, an interactive Instagram world for JADEN’s debut album</li>
+      <li><b>Led UI/UX redesigns</b> of jadensmith.com and msftsrep.com, hiring engineers to build the vision</li>
+      <li><b>Designed electronic billboards</b> for The 1st (WILLOW), SYRE (JADEN) and Moments EP (JABS)</li>
+      <li><b>Owned daily content and newsletters</b>; monitored community feedback bi-weekly</li></ul></article>
+
+    <article class="job"><div class="jt"><h3>Freelance Creative</h3><span>2015 – 2017</span></div>
+      <p class="co">Recording artists &amp; independent clients</p>
+      <ul><li><b>Designed cover artwork for recording artists</b> including Raury (“Like A Star”), Xiuhtezcatl (“One Day,” “Blue Ink”), RIZ LA VIE (Found. EP) and JABS (Moments EP)</li>
+      <li><b>Created 5+ static and motion covers</b> for RIZ LA VIE, plus tour merchandise and social and press fliers for Xiuhtezcatl</li>
+      <li><b>Produced social content, illustrations and photography</b> for independent clients</li></ul></article>
+
+    <h2 class="rh">Selected projects</h2>
+    <div class="projs">
+      <article><h3>New Balance x MSFTSrep</h3><p class="co">“0.01” + FW23 Launch · 2023–24</p><p>Led creative direction, strategy and end-to-end production for a bi-coastal launch.</p>
+        <ul><li>Directed 10,000+ 72” wheatpaste posters across NYC and LA</li><li>Release calendar reached 6.2M+ Instagram accounts in 3 days</li><li>Solved last-minute casting changes to keep the shoot on schedule</li></ul><a href="#new-balance">Read the case study →</a></article>
+      <article><h3>LUISAVIAROMA</h3><p class="co">“The Perfect Day” Campaign</p><p>Aligned international teams, turning executive vision into a production framework.</p>
+        <ul><li>Negotiated a five-figure production budget, using concept visuals to win approval</li><li>Led art, production and talent from concept to set</li><li>Built a seasonal style guide and lookbook to pre-approve styling</li></ul><a href="#luisaviaroma">Read the case study →</a></article>
+      <article><h3>Holt Renfrew</h3><p class="co">Toronto Retail Activation</p><p>Led merchandising, spatial design and visual storytelling for a flagship activation.</p>
+        <ul><li>Directed shop-floor layout and brand presentation</li><li>Wrote the official release; led social and press</li><li>Managed the event photographer, adding analog Instax captures</li></ul></article>
+      <article><h3>MSFTSrep &amp; Thrasher</h3><p class="co">Print Campaigns · 2018 &amp; 2022</p><p>Placed MSFTSrep in core skateboarding media with two national print ads.</p>
+        <ul><li>Directed a 5-person creative and production team</li><li>Selected final imagery with the photographer and creative director</li><li>Prepared print-ready Illustrator files to Thrasher’s specs</li></ul></article>
+      <article><h3>Coachella × Arts Help</h3><p class="co">Headlining Artist · Illustration · 2022</p><p>Invited by Arts Help as a headlining artist for Coachella’s 2022 “Art of Recycling” showcase, raising awareness of the festival’s sustainability initiatives.</p>
+        <ul><li>Created an original digital illustration on sustainability for display at the festival</li><li>Met strict submission deadlines to secure approval and display</li></ul></article>
+      <article><h3>Selfridges &amp; Co. × MSFTSrep</h3><p class="co">FW21 Collection Launch · 2021</p><p>Led the joint launch strategy across social and marketing, from pre-production to post-launch.</p>
+        <ul><li>Led teams of 10+ in lifestyle photography and campaign video</li><li>Cast high-profile talent, negotiating appearance fees with agencies</li><li>Launch videos drew 315,000+ YouTube views, supporting 70%+ sell-through</li></ul></article>
+    </div>
+  </div>
+
+  <aside class="rside">
+    <h2 class="rh">By the numbers</h2>
+    <ul class="nums">
       <li><b>6.2M+</b><span>Instagram accounts reached in 3 days, New Balance launch</span></li>
       <li><b>72%</b><span>sell-through before end-of-season sales in key accounts</span></li>
       <li><b>107%</b><span>Instagram follower growth in 24 months</span></li>
       <li><b>10,000+</b><span>72” wheatpaste posters across NYC and LA</span></li>
       <li><b>30+</b><span>global retail locations aligned on brand guidelines</span></li>
     </ul>
-
-  <div class="rgrid">
-  <div class="rmain">
-    <h2 class="rh">Experience</h2>
-
-    <article class="job big"><div class="jt"><h3>Creative Director &amp; Brand Strategist</h3><span>2024 – present</span></div>
-      <p class="co"><b>World of EPI</b> · multicultural toy company (Walmart, Target, Macy’s)</p>
-      <p class="lead">Led restructure of the digital brand presence with executive leadership, product and social teams, creating a <b>new brand strategy and expression guidelines</b></p>
-      <ul><li>Developed a <b>character-based content strategy</b>, giving each toy line a distinct voice to strengthen audience connection</li>
-      <li>Directed creative and post-production for <b>The Fresh Beats</b> campaign launch</li>
-      <li>Introduced <b>live-commerce</b> and engagement strategies to sustain DTC revenue beyond the Q4 peak</li></ul></article>
-
-    <article class="job big"><div class="jt"><h3>Global Brand Director</h3><span>2021 – 2024</span></div>
-      <p class="co"><b>MSFTSrep</b> · founded by Jaden Smith</p>
-      <p class="lead">Led international activations and launches with New Balance, Galeries Lafayette and Holt Renfrew, achieving <b>72% sell-through</b> before end-of-season sales</p>
-      <ul><li>Led all <b>seasonal campaign storytelling</b> across lookbooks and lifestyle and product photography</li>
-      <li>Designed seasonal brand books, integrated marketing decks and retail and e-commerce merchandising guidelines, aligning teams across <b>30+ global retail locations</b></li>
-      <li>Oversaw displays, signage and shop fixtures in showrooms, the flagship, pop-ups and global retailers including <b>Harrods, Selfridges &amp; Co. and GR8 Japan</b></li>
-      <li>Directed PR and marketing: campaign cost approval, influencer partnerships and earned media</li></ul></article>
-
-    <article class="job"><div class="jt"><h3>Creative Campaign Lead</h3><span>2023 – 2024</span></div>
-      <p class="co"><b>HARPER Collective</b> · part-time, concurrent</p>
-      <p class="lead">Led <b>international, sustainability-driven</b> campaign development and rollout</p>
-      <ul><li>Owned <b>creative direction</b>, shoot logistics and post-production workflows</li>
-      <li>Curated all front-facing imagery across web and social for a cohesive brand narrative</li></ul></article>
-
-    <article class="job"><div class="jt"><h3>Creative Producer (Global)</h3><span>2020 – 2024</span></div>
-      <p class="co"><b>MSFTSrep</b></p>
-      <p class="lead">Owned seasonal campaigns <b>from production to rollout</b>: concept, budget, post-production and performance</p>
-      <ul><li>Established the brand’s <b>end-to-end campaign framework</b></li>
-      <li>Led creative development across product design, hero campaign visuals and web and social content</li>
-      <li>Shot original content on <b>35mm, VX1000 and Super 8</b>; edited in Adobe Creative Suite</li>
-      <li>Directed targeted advertising campaigns in Meta Business Suite</li></ul></article>
-  </div>
-
-  <aside class="rside">
     <h2 class="rh">Expertise</h2>
     <p class="chips"><span>Creative Direction</span><span>Brand Strategy</span><span>Brand Design</span><span>Digital Campaigns</span><span>Global Activations</span><span>Design Leadership</span><span>Digital Illustration</span></p>
     <h2 class="rh">Brands and partners</h2>
@@ -431,49 +467,6 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <h2 class="rh">References</h2>
     <p class="list">Available upon request</p>
   </aside>
-  <section class="rearly">
-    <h2 class="rh">Earlier roles</h2>
-    <div class="early">
-    <article class="job"><div class="jt"><h3>Associate Producer</h3><span>2018 – 2020</span></div>
-      <p class="co"><b>MSFTSrep</b></p>
-      <p class="lead">Worked directly with <b>high-profile talent</b> on styling, transportation and on-set production</p>
-      <details class="jmore"><summary>More from this role</summary><ul><li>Communicated executive directives to production and art teams</li>
-      <li>Scouted locations and coordinated set flow with models, talent and production teams</li>
-      <li>Selected and curated assets supporting each product’s visual narrative across social</li>
-      <li>Supported the Creative Director with reference toolkits, camera equipment, set-to-set transit and time-blocking</li></ul></details></article>
-
-    <article class="job"><div class="jt"><h3>Head of Digital Media</h3><span>2017 – 2020</span></div>
-      <p class="co"><b>MSFTSrep &amp; JADEN Inc.</b></p>
-      <p class="lead">Built the brand’s first formal social strategy, growing Instagram followers <b>107% in 24 months</b></p>
-      <details class="jmore"><summary>More from this role</summary><ul><li>Co-created <b>“SYRE Land”</b>, an interactive Instagram world for JADEN’s debut album</li>
-      <li>Led <b>UI/UX redesigns</b> of jadensmith.com and msftsrep.com, hiring engineers to build the vision</li>
-      <li>Designed electronic billboards for The 1st (WILLOW), SYRE (JADEN) and Moments EP (JABS)</li>
-      <li>Owned daily content and newsletters; monitored community feedback bi-weekly</li></ul></details></article>
-
-    <article class="job"><div class="jt"><h3>Freelance Creative</h3><span>2015 – 2017</span></div>
-      <p class="co"><b>Recording artists &amp; independent clients</b></p>
-      <p class="lead">Designed <b>cover artwork for recording artists</b> including Raury (“Like A Star”), Xiuhtezcatl (“One Day,” “Blue Ink”), RIZ LA VIE (Found. EP) and JABS (Moments EP)</p>
-      <details class="jmore"><summary>More from this role</summary><ul><li>Created 5+ static and motion covers for RIZ LA VIE, plus tour merchandise and social and press fliers for Xiuhtezcatl</li>
-      <li>Produced social content, illustrations and photography for independent clients</li></ul></details></article>
-    </div>
-  </section>
-  <section class="rproj">
-    <h2 class="rh">Selected projects</h2>
-    <div class="projs">
-      <article><a class="pimg" href="#new-balance" tabindex="-1" aria-hidden="true"><img src="img/wheatpaste-t.webp" alt="" loading="lazy"></a><h3>New Balance x MSFTSrep</h3><p class="co">“0.01” + FW23 Launch · 2023–24</p><p>Led creative direction, strategy and end-to-end production for a bi-coastal launch.</p>
-        <ul><li>Directed <b>10,000+ 72” wheatpaste posters</b> across NYC and LA</li><li>Release calendar reached <b>6.2M+ Instagram accounts in 3 days</b></li><li>Solved last-minute casting changes to keep the shoot on schedule</li></ul><a href="#new-balance">Read the case study →</a></article>
-      <article><a class="pimg" href="#luisaviaroma" tabindex="-1" aria-hidden="true"><img src="img/pd/malibu-pier.webp" alt="" loading="lazy" style="object-position:50% 38%"></a><h3>LUISAVIAROMA</h3><p class="co">“The Perfect Day” Campaign</p><p>Aligned international teams, turning executive vision into a production framework.</p>
-        <ul><li>Negotiated a <b>five-figure production budget</b>, using concept visuals to win approval</li><li>Led art, production and talent from concept to set</li><li>Built a seasonal style guide and lookbook to pre-approve styling</li></ul><a href="#luisaviaroma">Read the case study →</a></article>
-      <article><a class="pimg" href="#holt-renfrew" tabindex="-1" aria-hidden="true"><img src="img/holt-renfrew-t.webp" alt="" loading="lazy"></a><h3>Holt Renfrew</h3><p class="co">Toronto Retail Activation</p><p>Led merchandising, spatial design and visual storytelling for a flagship activation.</p>
-        <ul><li>Directed <b>shop-floor layout</b> and brand presentation</li><li>Wrote the official release; led social and press</li><li>Managed the event photographer, adding analog Instax captures</li></ul><a href="#holt-renfrew">See the shop floor →</a></article>
-      <article><a class="pimg" href="#thrasher" tabindex="-1" aria-hidden="true"><img src="img/thrasher-t.webp" alt="" loading="lazy"></a><h3>MSFTSrep &amp; Thrasher</h3><p class="co">Print Campaigns · 2018 &amp; 2022</p><p>Placed MSFTSrep in core skateboarding media with <b>two national print ads</b>.</p>
-        <ul><li>Directed a 5-person creative and production team</li><li>Selected final imagery with the photographer and creative director</li><li>Prepared print-ready Illustrator files to Thrasher’s specs</li></ul><a href="#thrasher">See the ads →</a></article>
-      <article><a class="pimg" href="#coachella-rebirth" tabindex="-1" aria-hidden="true"><img src="img/coachella-rebirth-t.webp" alt="" loading="lazy"></a><h3>Coachella × Arts Help</h3><p class="co">Headlining Artist · Illustration · 2022</p><p>Invited by Arts Help as a <b>headlining artist</b> for Coachella’s 2022 “Art of Recycling” showcase, raising awareness of the festival’s sustainability initiatives.</p>
-        <ul><li>Created an original digital illustration on sustainability for display at the festival</li><li>Met strict submission deadlines to secure approval and display</li></ul><a href="#coachella-rebirth">See the piece →</a></article>
-      <article><a class="pimg" href="#fw21" tabindex="-1" aria-hidden="true"><img src="img/msftsrep-fw21-films-t.webp" alt="" loading="lazy"></a><h3>Selfridges &amp; Co. × MSFTSrep</h3><p class="co">FW21 Collection Launch · 2021</p><p>Led the joint launch strategy across social and marketing, from pre-production to post-launch.</p>
-        <ul><li>Led teams of 10+ in lifestyle photography and campaign video</li><li>Cast high-profile talent, negotiating appearance fees with agencies</li><li>Launch videos drew <b>315,000+ YouTube views</b>, supporting 70%+ sell-through</li></ul><a href="#fw21">See the full campaign →</a></article>
-    </div>
-  </section>
   </div>
 </div></section>
 
