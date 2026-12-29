@@ -60,6 +60,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .tile .ph{overflow:hidden;background:var(--card);border-radius:4px}
 .tile img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .tile:hover img{transform:scale(1.025)}
+.tile video{width:100%;height:auto;display:block}
 .tile .ph.vid{position:relative}
 .tile .ph.vid::after{content:"";position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10-6.5z' fill='%23fff'/%3E%3C/svg%3E")}
 .view .pic video{width:min(100%,960px);max-height:82vh;height:auto;background:#000}
@@ -444,9 +445,9 @@ const W = [
   d:'Mobile site for the CTV3 Day Trippers Edition release, built around hand-cut collage.'},
  {id:'ui-fw21',ui:1,t:'MSFTSrep FW21 UI Redesign',c:'MSFTSrep',cat:'fashion',sub:'Creative Lead for MSFTSrep',r:'Creative Lead, UI redesign',w:720,h:984,fw:720,fh:1216,
   d:'Redesign of the MSFTSrep mobile storefront for Fall/Winter 2021: campaign hero into a collage-style shop grid.'},
- {id:'msftsrep-accessories',t:'MSFTSrep Accessories Ads',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Product campaign, 2023',w:874,h:1088,
-  more:[{src:'img/spots/belt-block.webp',w:874,h:1088,alt:'MSFTSrep belt strapped to a cinder block with barbed wire'},{src:'img/spots/belt-fence.webp',w:874,h:1088,alt:'MSFTSrep belt hanging from a barbed wire fence'},{src:'img/spots/necklace.webp',w:874,h:1088,alt:'MSFTSrep logo necklace on a plain light background'},{src:'img/spots/necklace-hand.webp',w:874,h:1088,alt:'MSFTSrep necklace held forward on a thumb, backlit'},{src:'img/spots/bracelet-can.webp',w:874,h:1088,alt:'MSFTSrep beaded bracelet wrapped around a spray can'},{src:'img/spots/bracelet-tracks.webp',w:874,h:1088,alt:'MSFTSrep bracelet on a tattooed wrist beside train tracks'},{src:'img/spots/bracelet-fists.webp',w:874,h:1088,alt:'Three fists together wearing MSFTSrep bracelets'}],
-  d:'Product ads for the MSFTSrep belt, necklace and bracelet, released December 2023. Shot around the hardware of the street: barbed wire, cinder block, spray cans and train tracks.'},
+ {id:'msftsrep-accessories',t:'MSFTSrep Accessories Instagram Ads',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Product campaign, 2023',vid:'img/spots/accessories-feed.mp4',loop:'img/spots/accessories-feed-t.mp4',w:1800,h:836,
+  more:[{src:'img/spots/belt-board.webp',w:874,h:1088,alt:'MSFTSrep belt worn with jeans behind an MSFTSrep skateboard'},{src:'img/spots/belt-block.webp',w:874,h:1088,alt:'MSFTSrep belt strapped to a cinder block with barbed wire'},{src:'img/spots/belt-fence.webp',w:874,h:1088,alt:'MSFTSrep belt hanging from a barbed wire fence'},{src:'img/spots/necklace.webp',w:874,h:1088,alt:'MSFTSrep logo necklace on a plain light background'},{src:'img/spots/necklace-hand.webp',w:874,h:1088,alt:'MSFTSrep necklace held forward on a thumb, backlit'},{src:'img/spots/bracelet-can.webp',w:874,h:1088,alt:'MSFTSrep beaded bracelet wrapped around a spray can'},{src:'img/spots/bracelet-tracks.webp',w:874,h:1088,alt:'MSFTSrep bracelet on a tattooed wrist beside train tracks'},{src:'img/spots/bracelet-fists.webp',w:874,h:1088,alt:'Three fists together wearing MSFTSrep bracelets'}],
+  d:'Instagram carousel ads for the MSFTSrep necklace, belt and bracelet, December 2023, shown as they swipe in the feed. Shot around the hardware of the street: barbed wire, cinder block, spray cans and train tracks.'},
  {id:'wheatpaste',t:'0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Global Brand Director',w:1536,h:2048,
   d:'10,000+ 72\u201d wheatpaste posters across New York and Los Angeles for the 0.01 launch, photographed in the wild.'},
  {id:'nb-nyc-flyer',t:'0.01 Launch NYC Flyer',c:'New Balance x MSFTSrep',cat:'ads',cats:['ads','fashion'],r:'Campaign design',w:1080,h:1350,
@@ -488,10 +489,16 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const grid = $('#grid'), tabs = $('#tabs'), view = $('#view');
 
 const tiles = W.map(p => `<button class="tile" data-open="${p.id}" data-cat="${p.cat}">
-  <div class="ph${p.vid?' vid':''}"><img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy"></div>
+  <div class="ph${p.vid&&!p.loop?' vid':''}">${p.loop
+    ? `<video class="lp" src="${esc(p.loop)}" poster="img/${p.id}-t.webp" aria-label="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" muted loop playsinline preload="none"></video>`
+    : `<img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy">`}</div>
   <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
+/* looping tiles play like a GIF, only while on screen */
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const loopObs = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if(en.isIntersecting && !calm) v.play().catch(()=>{}); else v.pause(); }), {threshold:.2});
+tileEls.forEach(el => el.querySelectorAll('video.lp').forEach(v => { v.muted = true; loopObs.observe(v); }));
 let nCols = 0;
 const layout = () => {
   const w = grid.clientWidth || innerWidth;
@@ -528,7 +535,7 @@ gridObs.observe(grid);
 let cur = -1, lastFocus = null;
 const list = () => W.filter(p => filter==='all' ? !p.only : inCat(p,filter));
 const media = (m,first) => m.vid
-  ? `<video src="${esc(m.vid)}" poster="${esc(m.src)}" width="${m.w}" height="${m.h}" aria-label="${esc(m.alt)}" controls playsinline loop ${first?'autoplay muted':'preload="none"'}></video>`
+  ? `<video src="${esc(m.vid)}" poster="${esc(m.src)}" width="${m.w}" height="${m.h}" aria-label="${esc(m.alt)}" controls playsinline loop ${first?(matchMedia('(prefers-reduced-motion:reduce)').matches?'muted':'autoplay muted'):'preload="none"'}></video>`
   : `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}"${first?'':' loading="lazy"'}>`;
 const show = id => {
   const L = list(); let i = L.findIndex(p=>p.id===id);
