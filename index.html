@@ -63,6 +63,11 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 .tile video{width:100%;height:auto;display:block}
 .tile .ph.vid{position:relative}
 .tile .ph.vid::after{content:"";position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10-6.5z' fill='%23fff'/%3E%3C/svg%3E")}
+.film{margin:0;width:min(100%,960px)}.film .fp{position:relative;display:block;aspect-ratio:16/9;background:#050505}.film .fp[hidden]{display:none}
+.view .pic .film img{width:100%;height:100%;max-width:none;object-fit:contain;margin:0;display:block}
+.film .fp::after{content:"";position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10-6.5z' fill='%23fff'/%3E%3C/svg%3E");transition:transform .2s}
+.film .fp:hover::after{transform:scale(1.08)}.film iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.film figcaption{display:flex;justify-content:space-between;gap:12px;padding:8px 2px 0;font-size:14px;color:var(--ink)}.film figcaption a{color:var(--soft)}
 .view .pic video{width:min(100%,960px);max-height:82vh;height:auto;background:#000}
 .tile h3{font-size:17px;font-weight:600;margin:12px 0 2px}
 .tile p{margin:0;color:var(--soft);font-size:14px}
@@ -432,9 +437,12 @@ const W = [
  {id:'nb-tokyo-lookbook',t:'0.01 New Balance Lookbook',c:'New Balance x MSFTSrep',cat:'apparel',r:'Styling, casting, photography, production',w:1290,h:1286,
   more:[{src:'img/nb-white-la-f.webp',w:1125,h:1396,alt:'JADEN in white 0.01 sneakers and an MSFTSrep graphic tee under a Los Angeles bridge, shot on film by 490tx'},{src:'img/nb-white-skate-f.webp',w:1036,h:1295,alt:'A skater kickflips beside a model in MSFTSrep apparel and white 0.01 sneakers under a Los Angeles freeway'},{src:'img/msftsrep-bts-f.webp',w:1082,h:1600,alt:'Film photo from the 0.01 shoot: the crew in MSFTSrep apparel between takes, with Jaden filming'}],
   d:'Nine looks pairing the 0.01 sneaker with MSFTSrep apparel, cast and shot on the street. Plus JADEN in the white 0.01s around the LA bridges (shot on film by 490tx) and behind the scenes from the shoot.'},
- {id:'nb-movie',t:'0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Associate Creative Director',w:1600,h:1200,
-  more:[{src:'img/nb-movie-runway-f.webp',w:1600,h:1200,alt:'Title card “The Runway”: a model walks a curved concrete ramp beside a train yard'},{src:'img/nb-movie-bodybuilder-f.webp',w:1600,h:1200,alt:'Title card “The Bodybuilder”: an athlete in 0.01 sneakers kneels on a gym bench'}],
+ {id:'nb-movie',t:'0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Associate Creative Director',yt:'DdJM_DulG7M',l:'The Designer',w:1600,h:1200,
+  more:[{yt:'7gbnkSpasdg',l:'The 0.01',src:'img/films/nb-001.webp',alt:'A dancer in black reaches toward a floating pyramid under power lines'},{yt:'gNu7dm65a2s',l:'The Runway',src:'img/nb-movie-runway-f.webp',alt:'Title card “The Runway”: a model walks a curved concrete ramp beside a train yard'},{yt:'26TkXCbWIsU',l:'The Architect',src:'img/films/nb-architect.webp',alt:'A basketball player drives past a bench of skaters in 0.01 sneakers'},{yt:'8TkvItLfgew',l:'The Artist',src:'img/films/nb-artist.webp',alt:'Title card “The Artist”: a drop cloth and paint cans on a studio floor'},{yt:'tR2-e5eEVXQ',l:'The Bodybuilder',src:'img/nb-movie-bodybuilder-f.webp',alt:'Title card “The Bodybuilder”: an athlete in 0.01 sneakers kneels on a gym bench'}],
   d:'Six campaign videos for the 0.01 launch, each following a different character in the shoe, like The Designer, The Runway and The Bodybuilder.'},
+ {id:'msftsrep-fw21-films',t:'MSFTSrep Fall/Winter 2021 Films',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Producer',yt:'_KfqRhkPUj0',l:'The ‘Untitled’ Collection, Part 1',w:1280,h:713,
+  more:[{yt:'blsq4dg0aOE',l:'The ‘Untitled’ Collection, Part 2',src:'img/films/fw21-2.webp',alt:'A model in an MSFTSrep magnetic field puffer against downtown Los Angeles at night'}],
+  d:'Two-part campaign film for the MSFTSrep Fall/Winter 2021 ‘Untitled’ Collection, shot in black and white across the city.'},
  {id:'harper-mcm',t:'HARPER x MCM Luggage',c:'HARPER Collective x MCM',cat:'fashion',r:'Campaign lead, product photography',w:1479,h:1600,
   more:[{src:'img/harper-mcm-single-f.webp',w:1479,h:1600,alt:'A single black HARPER x MCM suitcase with cognac MCM handles'},{src:'img/harper-mcm-open-f.webp',w:1479,h:1600,alt:'An open HARPER x MCM suitcase showing the MCM monogram lining and orange straps'}],
   d:'Product photography for the HARPER Collective x MCM luggage set: the full trio, a single case, and the monogram interior.'},
@@ -458,6 +466,8 @@ const W = [
   d:'Sample spreads from the MSFTSrep brand guidelines: logo use, typography and imagery.'},
  {id:'nb-msftsrep-digital',t:'0.01 Short-Form Video Strategy + Edit',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Short-form video strategy, edit',w:1200,h:919,
   d:'Short-form video strategy and edit for the New Balance x MSFTSrep 0.01 release.'},
+ {id:'msftsrep-trippy21-film',t:'Trippy Summer ’21 Film',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Producer',yt:'Xss18GeRHKg',l:'Trippy Summer ’21',w:934,h:708,
+  d:'Campaign film for the MSFTSrep Trippy Summer 2021 collection, with the painted Trippy Summer bus.'},
  {id:'perfect-day',t:'“The Perfect Day” In-Store Launch Flyers',c:'LUISAVIAROMA x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Lead Creative Producer',w:1092,h:1545,
   d:'Trippy Summer Store flyers for The Perfect Day in-store launch.'},
  {id:'like-a-star',t:'Like A Star',c:'Raury',cat:'music',r:'Cover art',w:829,h:872,
@@ -486,7 +496,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const grid = $('#grid'), tabs = $('#tabs'), view = $('#view');
 
 const tiles = W.map(p => `<button class="tile" data-open="${p.id}" data-cat="${p.cat}">
-  <div class="ph${p.vid&&!p.loop?' vid':''}">${p.loop
+  <div class="ph${(p.vid||p.yt)&&!p.loop?' vid':''}">${p.loop
     ? `<video class="lp" src="${esc(p.loop)}" poster="img/${p.id}-t.webp" aria-label="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" muted loop playsinline preload="none"></video>`
     : `<img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy">`}</div>
   <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>`);
@@ -531,7 +541,19 @@ gridObs.observe(grid);
 
 let cur = -1, lastFocus = null;
 const list = () => W.filter(p => filter==='all' ? !p.only : inCat(p,filter));
-const media = (m,first) => m.vid
+/* films stream from the official MSFTSrep YouTube channel: they play in place on the site, or open YouTube in the draft preview */
+const canEmbed = /(^|\.)maliktrips\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const film = m => `<figure class="film"><a class="fp" data-yt="${esc(m.yt)}" data-t="${esc(m.l)}" href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener" aria-label="Play ${esc(m.l)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}"></a><figcaption><span>${esc(m.l)}</span><a href="https://www.youtube.com/watch?v=${esc(m.yt)}" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>`;
+$('#vpic').addEventListener('click', e => {
+  const a = e.target.closest('.fp'); if(!a || !canEmbed || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  document.querySelectorAll('#vpic iframe').forEach(f => { f.previousElementSibling.hidden = false; f.remove(); });
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+  f.title = a.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  a.hidden = true; a.after(f);
+});
+const media = (m,first) => m.yt ? film(m) : m.vid
   ? `<video src="${esc(m.vid)}" poster="${esc(m.src)}" width="${m.w}" height="${m.h}" aria-label="${esc(m.alt)}" controls playsinline loop ${first?(matchMedia('(prefers-reduced-motion:reduce)').matches?'muted':'autoplay muted'):'preload="none"'}></video>`
   : `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}"${first?'':' loading="lazy"'}>`;
 const show = id => {
@@ -541,7 +563,7 @@ const show = id => {
   const seq = i<0 ? W : L; if(i<0) i = W.indexOf(p);
   cur = i;
   if(p.ui){ $('#vpic').innerHTML = `<div class="stackv"><div class="phone"><div class="scr" tabindex="0"><img src="img/${p.id}-f.webp" alt="${esc(p.c+', '+p.t)}" width="${p.fw}" height="${p.fh}"></div></div></div>`; $('#vpic').scrollTop = 0; } else
-  $('#vpic').innerHTML = `<div class="stackv">${media({vid:p.vid,src:`img/${p.id}-f.webp`,alt:p.c+', '+p.t,w:p.w,h:p.h},true)}${(p.more||[]).map(m=>media(m)).join('')}</div>`;
+  $('#vpic').innerHTML = `<div class="stackv">${media({vid:p.vid,yt:p.yt,l:p.l,src:`img/${p.id}-f.webp`,alt:p.c+', '+p.t,w:p.w,h:p.h},true)}${(p.more||[]).map(m=>media(m)).join('')}</div>`;
   $('#vpic').scrollTop = 0;
   $('#vk').textContent = CATS[p.cat];
   $('#vt').textContent = p.t;
@@ -553,7 +575,7 @@ const show = id => {
   if(location.hash !== '#'+p.id) history.replaceState(null,'','#'+p.id);
 };
 const close = (keepHash) => {
-  view.classList.remove('open'); $('#vpic').querySelectorAll('video').forEach(v=>v.pause()); document.body.style.overflow='';
+  view.classList.remove('open'); $('#vpic').querySelectorAll('video').forEach(v=>v.pause()); $('#vpic').querySelectorAll('iframe').forEach(f=>{f.previousElementSibling.hidden=false;f.remove();}); document.body.style.overflow='';
   if(!keepHash) history.replaceState(null,'','#work'); if(lastFocus) lastFocus.focus();
 };
 const step = d => { const L = list().length ? list() : W; const p = L[(cur+d+L.length)%L.length]; show(p.id); };
