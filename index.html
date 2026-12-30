@@ -105,6 +105,14 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 @media(max-width:800px){.filmgrid,.filmgrid.two{grid-template-columns:1fr}.pair{flex-direction:column}.webrow{grid-template-columns:1fr;justify-items:center}}
 @media(max-width:560px){.outcome{grid-template-columns:1fr;gap:20px}}
 
+.tile p.by{font-size:13px;opacity:.85}.rp-by{color:#a9a8a4;font-size:14px;margin:clamp(10px,1.4vw,16px) 0 0}
+.say{display:none}@media(max-width:700px){.say{display:block;padding:10px 2px 14px;color:#cfd5d3;font-size:15px;line-height:1.5}.say b{display:block;color:var(--mint);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}.say span{display:block;margin-top:6px}}
+.csindex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,44px) 22px;max-width:1100px;margin:8px auto 0}.csindex[hidden]{display:none}
+.csindex a{text-decoration:none}.csindex img{display:block;width:100%;height:auto;border-radius:4px;transition:opacity .3s}.csindex a:hover img{opacity:.85}.csindex h2{font-size:clamp(17px,1.7vw,21px);font-weight:600;margin:12px 0 2px}.csindex p{margin:0;color:var(--mint);font-size:15px}
+.csmail{text-align:center;margin:clamp(40px,5vw,64px) 0 0}.csmail a{color:var(--mint);text-decoration:none;font-size:16px;display:inline-flex;min-height:44px;align-items:center}.csmail a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.csindex{grid-template-columns:1fr}}
+button.btn{appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}.view .nav2 .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-size:15px;color:var(--ink)}.view .nav2 .btn:hover{border-color:var(--mint);color:var(--mint)}
+
 /* docs, contact */
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .doc{border:1px solid var(--line);border-radius:6px;padding:26px;background:var(--card);display:flex;flex-direction:column;gap:12px}
@@ -207,6 +215,12 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 
 <section class="page" id="pg-case-studies" hidden><div class="in">
   <h1 class="sr">Case studies</h1>
+  <div class="csindex" id="csindex">
+    <a href="#luisaviaroma"><img src="img/cov/perfect-day.webp" alt="" width="1100" height="825"><h2>LUISAVIAROMA x MSFTSrep</h2><p>“The Perfect Day”</p></a>
+    <a href="#new-balance"><img src="img/cov/nb.webp" alt="" width="1100" height="825"><h2>New Balance x MSFTSrep</h2><p>“0.01”</p></a>
+    <a href="#fw21"><img src="img/cov/fw21.webp" alt="" width="950" height="712"><h2>MSFTSrep Fall/Winter 2021</h2><p>“Untitled”</p></a>
+    <a href="#samsung"><img src="img/cov/samsung.webp" alt="" width="1100" height="825"><h2>Samsung Galaxy x MSFTSrep</h2><p>Eco-Conscious Accessories</p></a>
+  </div>
   <article class="cs" id="luisaviaroma">
   <h2 class="ptitle cst">LUISAVIAROMA x MSFTSrep<span>“The Perfect Day”</span></h2>
     <dl class="facts">
@@ -229,11 +243,11 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     </section>
   <div class="slides">
     <figure class="slide"><img src="img/cs/lvr-0.webp" srcset="img/cs/lvr-0-s.webp 1100w, img/cs/lvr-0.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Summary slide: LUISAVIAROMA, The Perfect Day. Goal, role, scope and channels beside a film photo of the cast in MSFTSrep pieces." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/lvr-1.webp" srcset="img/cs/lvr-1-s.webp 1100w, img/cs/lvr-1.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Overview: Idea, concept board, systems, campaign capture, rollout. Use of creative systems in bringing alignment to cross-functional teams and clarifying goals through rollout." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/lvr-2.webp" srcset="img/cs/lvr-2-s.webp 1100w, img/cs/lvr-2.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Concept: printed mood boards. Created a visual concept for stakeholders and partner, used to secure a five-figure production budget; clarified scope, tone, narrative and consumer perception; aligned cross-functional teams early. Translated executive ideation and goals into a cohesive seasonal narrative." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/lvr-3.webp" srcset="img/cs/lvr-3-s.webp 1100w, img/cs/lvr-3.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Systems: Trippy Summer style guide spreads for store tags, photography rules and sponsored social references. Codified creative direction into a repeatable launch system used across global production, marketing, social, engineering and retail teams." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/lvr-4.webp" srcset="img/cs/lvr-4-s.webp 1100w, img/cs/lvr-4.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture: campaign photos with giant mushroom props, a pool, skaters and product. Concept board and style guides reduced on-set ambiguity and kept tone and product focus consistent across assets." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/lvr-5.webp" srcset="img/cs/lvr-5-s.webp 1100w, img/cs/lvr-5.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Rollout and impact: new web UI, wheatpaste campaign and social feed curation. Unified rollout across web, social and OOH wheatpaste drove 72% sell-through in key accounts before end-of-season sales." loading="lazy"></figure>
+    <figure class="slide"><img src="img/cs/lvr-1.webp" srcset="img/cs/lvr-1-s.webp 1100w, img/cs/lvr-1.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Overview: Idea, concept board, systems, campaign capture, rollout. Use of creative systems in bringing alignment to cross-functional teams and clarifying goals through rollout." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Overview</b><span>Use of creative systems in bringing alignment to cross-functional teams and clarifying goals through rollout.</span></figcaption></figure>
+    <figure class="slide"><img src="img/cs/lvr-2.webp" srcset="img/cs/lvr-2-s.webp 1100w, img/cs/lvr-2.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Concept: printed mood boards. Created a visual concept for stakeholders and partner, used to secure a five-figure production budget; clarified scope, tone, narrative and consumer perception; aligned cross-functional teams early. Translated executive ideation and goals into a cohesive seasonal narrative." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Concept</b><span>Created visual concept for stakeholders + partner, used to secure five-figure production budget from partner.</span><span>Clarified scope, visualized tone, narrative, and consumer perception.</span><span>Aligned cross-functional teams on concept early in development.</span></figcaption></figure>
+    <figure class="slide"><img src="img/cs/lvr-3.webp" srcset="img/cs/lvr-3-s.webp 1100w, img/cs/lvr-3.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Systems: Trippy Summer style guide spreads for store tags, photography rules and sponsored social references. Codified creative direction into a repeatable launch system used across global production, marketing, social, engineering and retail teams." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Systems</b><span>Codified creative direction into a repeatable launch system used across global production, marketing, social, engineering + retail teams.</span></figcaption></figure>
+    <figure class="slide"><img src="img/cs/lvr-4.webp" srcset="img/cs/lvr-4-s.webp 1100w, img/cs/lvr-4.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture: campaign photos with giant mushroom props, a pool, skaters and product. Concept board and style guides reduced on-set ambiguity and kept tone and product focus consistent across assets." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Capture</b><span>Concept board + style guides reduced on-set ambiguity + kept tone and product focus consistent across assets.</span></figcaption></figure>
+    <figure class="slide"><img src="img/cs/lvr-5.webp" srcset="img/cs/lvr-5-s.webp 1100w, img/cs/lvr-5.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Rollout and impact: new web UI, wheatpaste campaign and social feed curation. Unified rollout across web, social and OOH wheatpaste drove 72% sell-through in key accounts before end-of-season sales." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Rollout + Impact</b><span>Unified rollout across web, social, and OOH wheatpaste drove 72% sell-through in key accounts before end-of-season sales.</span></figcaption></figure>
   </div>
     <figure class="slide rollout" aria-labelledby="pd-roll">
       <div class="rp">
@@ -284,8 +298,8 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     </dl>
   <div class="slides">
     <figure class="slide"><img src="img/cs/nb-0.webp" srcset="img/cs/nb-0-s.webp 1100w, img/cs/nb-0.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Summary slide: New Balance x MSFTSrep 0.01. Goal, role, scope and channels beside the two 0.01 sneakers on white plinths." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/nb-1.webp" srcset="img/cs/nb-1-s.webp 1100w, img/cs/nb-1.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Concept: black and white mood board around skate culture. Led creative development with executive leadership and the New Balance team; built the visual world around skate culture and subverted urban aesthetics; translated direction into a production plan for the bi-coastal launch." loading="lazy"></figure>
-    <figure class="slide"><img src="img/cs/nb-2.webp" srcset="img/cs/nb-2-s.webp 1100w, img/cs/nb-2.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Systems: Instagram content guide, shot list, and brand and photography guidelines. They kept every team aligned through last-minute casting changes." loading="lazy"></figure>
+    <figure class="slide"><img src="img/cs/nb-1.webp" srcset="img/cs/nb-1-s.webp 1100w, img/cs/nb-1.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Concept: black and white mood board around skate culture. Led creative development with executive leadership and the New Balance team; built the visual world around skate culture and subverted urban aesthetics; translated direction into a production plan for the bi-coastal launch." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Concept</b><span>Led creative development with executive leadership + the New Balance team, clarifying scope early.</span><span>Built the visual world around skate culture + subverted urban aesthetics.</span><span>Translated creative direction into a production plan for the bi-coastal launch.</span></figcaption></figure>
+    <figure class="slide"><img src="img/cs/nb-2.webp" srcset="img/cs/nb-2-s.webp 1100w, img/cs/nb-2.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Systems: Instagram content guide, shot list, and brand and photography guidelines. They kept every team aligned through last-minute casting changes." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Systems</b><span>Content guide, shot list + brand guidelines kept every team aligned through last-minute casting changes.</span></figcaption></figure>
   </div>
     <figure class="slide rollout" aria-labelledby="nb-films">
       <div class="rp">
@@ -306,6 +320,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
       <figure style="--r:0.7500"><img src="img/wp/001-bw-t.webp" srcset="img/wp/001-bw-t-420.webp 420w, img/wp/001-bw-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="960" alt="Black and white close-up of the 0.01 sneaker poster over graffiti" loading="lazy"></figure>
       <figure style="--r:0.5625"><img src="img/wp/la-billboard-t.webp" srcset="img/wp/la-billboard-t-420.webp 420w, img/wp/la-billboard-t.webp 720w" sizes="(max-width:700px) 50vw, 22vw" width="720" height="1280" alt="The 0.01 billboard above a Los Angeles freeway" loading="lazy"></figure>
       </div>
+      <p class="rp-by">Photos by Alyx Fabrega</p>
       </div>
       <figcaption class="rp-cap">10,000+ wheatpaste posters took the 0.01 campaign onto the streets of NYC + LA</figcaption>
     </figure>
@@ -321,7 +336,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
       <figcaption class="rp-cap">One look, from the invite to the feed</figcaption>
     </figure>
   <div class="slides" style="margin-top:clamp(14px,2vw,26px)">
-    <figure class="slide"><img src="img/cs/nb-3.webp" srcset="img/cs/nb-3-s.webp 1100w, img/cs/nb-3.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture results: wheatpaste poster, Jaden Smith campaign photo with skateboard, launch event invite and film stills. 10,000+ wheatpaste posters across NYC and LA and 6.2M+ Instagram accounts reached in 3 days." loading="lazy"></figure>
+    <figure class="slide"><img src="img/cs/nb-3.webp" srcset="img/cs/nb-3-s.webp 1100w, img/cs/nb-3.webp 2000w" sizes="(max-width:1300px) 100vw, 1240px" width="2000" height="1125" alt="Capture results: wheatpaste poster, Jaden Smith campaign photo with skateboard, launch event invite and film stills. 10,000+ wheatpaste posters across NYC and LA and 6.2M+ Instagram accounts reached in 3 days." loading="lazy"><figcaption class="say" aria-hidden="true"><b>Capture Results</b><span>10,000+ wheatpaste posters across NYC + LA and 6.2M+ Instagram accounts reached in 3 days.</span></figcaption></figure>
   </div>
     <ul class="outcome" aria-label="Results"><li><b>10,000+</b><span>72” posters across NYC and LA</span></li><li><b>6.2M+</b><span>Instagram accounts reached in 3 days</span></li><li><b>483K</b><span>plays on the top reel</span></li></ul>
     <nav class="nextc" aria-label="More campaigns"><a href="#case-studies">All case studies</a><a href="#fw21">Next: MSFTSrep Fall/Winter 2021 →</a></nav>
@@ -339,6 +354,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
         <div class="rp-bar"><span>Capture · Films</span><span>MSFTSrep FW21</span></div>
         <p class="rp-intro" id="fw-films">The collection was told as a two-part film, shot in black and white across the city. Press play to watch.</p>
         <div class="filmgrid two" data-films="msftsrep-fw21-films"></div>
+        <p class="rp-by">Shot by 490TX</p>
       </div>
       <figcaption class="rp-cap">The films set the look: black and white, moving through the city</figcaption>
     </figure>
@@ -380,6 +396,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
     <ul class="outcome" aria-label="Results"><li><b>315,000+</b><span>YouTube views on the launch videos</span></li><li><b>70%+</b><span>sell-through</span></li><li><b>10+</b><span>people led across photo and video</span></li></ul>
     <nav class="nextc" aria-label="More campaigns"><a href="#case-studies">All case studies</a><a href="#luisaviaroma">Next: LUISAVIAROMA “The Perfect Day” →</a></nav>
   </article>
+  <p class="csmail"><a href="mailto:maliktrips@gmail.com">maliktrips@gmail.com</a></p>
 </div></section>
 
 <section class="page" id="pg-resume" hidden><div class="in resume">
@@ -534,13 +551,13 @@ const W = [
  {id:'nb-movie',t:'NB 0.01 Campaign Videos',sub:'ACD for New Balance x MSFTSrep',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Associate Creative Director',yt:'DdJM_DulG7M',l:'The Designer',w:1600,h:1200,
   more:[{yt:'7gbnkSpasdg',l:'The 0.01',src:'img/films/nb-001.webp',alt:'A dancer in black reaches toward a floating pyramid under power lines'},{yt:'gNu7dm65a2s',l:'The Runway',src:'img/nb-movie-runway-f.webp',alt:'Title card “The Runway”: a model walks a curved concrete ramp beside a train yard'},{yt:'26TkXCbWIsU',l:'The Architect',src:'img/films/nb-architect.webp',alt:'A basketball player drives past a bench of skaters in 0.01 sneakers'},{yt:'8TkvItLfgew',l:'The Artist',src:'img/films/nb-artist.webp',alt:'Title card “The Artist”: a drop cloth and paint cans on a studio floor'},{yt:'tR2-e5eEVXQ',l:'The Bodybuilder',src:'img/nb-movie-bodybuilder-f.webp',alt:'Title card “The Bodybuilder”: an athlete in 0.01 sneakers kneels on a gym bench'}],
   d:'Six campaign videos for the 0.01 launch, each following a different character in the shoe, like The Designer, The Runway and The Bodybuilder.'},
- {id:'wheatpaste',t:'NB 0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Global Brand Director',w:1536,h:2048,
+ {id:'wheatpaste',t:'NB 0.01 Wheatpaste Campaign (NYC)',sub:'Global Brand Director',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Global Brand Director',by:['Photos by','Alyx Fabrega'],w:1536,h:2048,
   d:'10,000+ 72\u201d wheatpaste posters across New York and Los Angeles for the 0.01 launch, photographed in the wild.'},
  {id:'nb-nyc-flyer',t:'NB 0.01 Launch NYC Flyer',c:'New Balance x MSFTSrep',cat:'ads',cats:['ads','fashion'],r:'Campaign design',w:1080,h:1350,
   d:'Flyer for the 0.01 launch in New York on Thursday, April 25: a shredded MSFTSrep hoodie caught on razor wire.'},
  {id:'nb-msftsrep-digital',t:'NB 0.01 Short-Form Video Strategy + Edit',c:'New Balance x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Short-form video strategy, edit',w:1200,h:919,
   d:'Short-form video strategy and edit for the New Balance x MSFTSrep 0.01 release.'},
- {id:'msftsrep-fw21-films',t:'MSFTSrep FW21 Films',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Lead',yt:'_KfqRhkPUj0',l:'The ‘Untitled’ Collection, Part 1',w:1280,h:713,
+ {id:'msftsrep-fw21-films',t:'MSFTSrep FW21 Films',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Lead',by:['Shot by','490TX'],yt:'_KfqRhkPUj0',l:'The ‘Untitled’ Collection, Part 1',w:1280,h:713,
   more:[{yt:'blsq4dg0aOE',l:'The ‘Untitled’ Collection, Part 2',src:'img/films/fw21-2.webp',alt:'A model in an MSFTSrep magnetic field puffer against downtown Los Angeles at night'}],
   d:'Two-part campaign film for the MSFTSrep FW21 ‘Untitled’ Collection, shot in black and white across the city.'},
  {id:'gr8-japan',t:'GR8 Tokyo Pop-Up',c:'GR8 Japan x MSFTSrep',cat:'fashion',sub:'GBD for GR8 Japan x MSFTSrep',r:'Global Brand Director',w:1600,h:1067,
@@ -556,17 +573,17 @@ const W = [
   d:'Product photography for the HARPER Collective x MCM luggage set: the full trio, a single case, and the monogram interior.'},
  {id:'ui-ctv3',ui:1,t:'CTV3: Day Trippers Edition Site',c:'JADEN',cat:'music',r:'Web, UI',w:720,h:1126,fw:720,fh:1437,
   d:'Mobile site for the CTV3 Day Trippers Edition release, built around hand-cut collage.'},
- {id:'msftsrep-accessories',t:'MSFTSrep Accessories Instagram Ads',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Product campaign, 2023',vid:'img/spots/accessories-feed.mp4',loop:'img/spots/accessories-feed-t.mp4',w:1800,h:836,
+ {id:'msftsrep-accessories',t:'MSFTSrep Accessories Meta Campaign Ads',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Product campaign, 2023',vid:'img/spots/accessories-feed.mp4',loop:'img/spots/accessories-feed-t.mp4',w:1800,h:836,
   more:[{src:'img/spots/belt-board.webp',w:874,h:1088,alt:'MSFTSrep belt worn with jeans behind an MSFTSrep skateboard'},{src:'img/spots/belt-block.webp',w:874,h:1088,alt:'MSFTSrep belt strapped to a cinder block with barbed wire'},{src:'img/spots/belt-fence.webp',w:874,h:1088,alt:'MSFTSrep belt hanging from a barbed wire fence'},{src:'img/spots/necklace.webp',w:874,h:1088,alt:'MSFTSrep logo necklace on a plain light background'},{src:'img/spots/necklace-hand.webp',w:874,h:1088,alt:'MSFTSrep necklace held forward on a thumb, backlit'},{src:'img/spots/bracelet-can.webp',w:874,h:1088,alt:'MSFTSrep beaded bracelet wrapped around a spray can'},{src:'img/spots/bracelet-tracks.webp',w:874,h:1088,alt:'MSFTSrep bracelet on a tattooed wrist beside train tracks'},{src:'img/spots/bracelet-fists.webp',w:874,h:1088,alt:'Three fists together wearing MSFTSrep bracelets'}],
-  d:'Instagram carousel ads for the MSFTSrep necklace, belt and bracelet, December 2023, shown as they swipe in the feed. Shot around the hardware of the street: barbed wire, cinder block, spray cans and train tracks.'},
- {id:'msftsrep-global-launch',t:'MSFTSrep Global Retail Launch Flyers',c:'MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Campaign + Graphic Design',w:2166,h:1802,
+  d:'Meta campaign ads for the MSFTSrep necklace, belt and bracelet, December 2023, shown as they swipe in the Instagram feed. Shot around the hardware of the street: barbed wire, cinder block, spray cans and train tracks.'},
+ {id:'msftsrep-global-launch',t:'MSFTSrep Global Retail Launch Flyers',c:'MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Campaign + Graphic Design',by:['Photos by','490TX'],w:2166,h:1802,
   d:'Launch flyers for the MSFTSrep global retail rollout.'},
  {id:'coachella-rebirth',t:'Rebirth',c:'Coachella x TRASHed',cat:'music',r:'Headlining artist, 2022',w:1200,h:1715,
   more:[{src:'img/coachella-lineup-f.webp',w:1182,h:857,alt:'Coachella x TRASHed Art of Recycling 2022 headlining artists poster, with Malik Trips circled in red'}],
   d:'Original digital illustration on sustainability, shown at Coachella 2022 as one of the headlining artists in the Art of Recycling showcase.'},
  {id:'msftsrep-brand-guidelines',t:'MSFTSrep Brand Guidelines',sub:'Global Brand Director',c:'MSFTSrep',cat:'fashion',r:'Global Brand Director',w:2443,h:1623,
   d:'Sample spreads from the MSFTSrep brand guidelines: logo use, typography and imagery.'},
- {id:'msftsrep-trippy21-film',t:'MSFTSrep Trippy Summer ’21 Film',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Lead',yt:'Xss18GeRHKg',l:'Trippy Summer ’21',w:934,h:708,
+ {id:'msftsrep-trippy21-film',t:'MSFTSrep Trippy Summer ’21 Film',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Lead',by:['Shot by','MALIK TRIPS'],yt:'Xss18GeRHKg',l:'Trippy Summer ’21',w:934,h:708,
   d:'Campaign film for the MSFTSrep Trippy Summer 2021 collection, with the painted Trippy Summer bus.'},
  {id:'perfect-day',t:'“The Perfect Day” In-Store Launch Flyers',c:'LUISAVIAROMA x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Lead Creative Producer',w:1092,h:1545,
   d:'Trippy Summer Store flyers for The Perfect Day in-store launch.'},
@@ -580,7 +597,7 @@ const W = [
   d:'Apparel and graphic design for HIGH SEASON.'},
  {id:'msftsrep-fw22-zine',t:'MSFTSrep FW22 Zine + Selects',c:'MSFTSrep',cat:'art',cats:['art','apparel'],under:'high-season',r:'Zine, art direction',w:1600,h:1155,
   d:'The first Mystery School zine, made for the MSFTSrep \u201cMystery School\u201d Fall/Winter 2022 collection: the cover in hand, with selected pages on Jekyll Island, cymatics and the electric mind.'},
- {id:'thrasher',t:'Thrasher Magazine Print, 2018 + 2022',c:'Thrasher x MSFTSrep',cat:'apparel',cats:['apparel','fashion','ads'],r:'Print campaign',w:1200,h:1543,tw:2740,th:1220,
+ {id:'thrasher',t:'Thrasher Magazine Print, 2018 + 2022',c:'Thrasher x MSFTSrep',cat:'apparel',cats:['apparel','fashion','ads'],r:'Print campaign',by:['Photos by','490TX'],w:1200,h:1543,tw:2740,th:1220,
   more:[{src:'img/thrasher-2022-spread-gap-f.webp',w:2000,h:1262,alt:'2022 MSFTSrep spread in Thrasher: a skater tre flips down campus steps on one page, a model in a pyramid hat and Hydrogen Wave Function hoodie stands in a skatepark on the other'}],
   d:'Two MSFTSrep print placements in Thrasher Magazine. 2018: a full-page boardslide in the I LOVE YOU / TI AMO tee. 2022: a two-page spread pairing a black and white tre flip with a color portrait in the pyramid hat and Hydrogen Wave Function hoodie.'},
  {id:'cosmic-pomegranate',t:'Cosmic Pomegranate Logotype',c:'Nik Dodani',cat:'art',r:'Logotype',w:1821,h:1038,
@@ -599,7 +616,7 @@ const tiles = W.map(p => `<div class="tw"><button class="tile" data-open="${p.id
   <div class="ph${(p.vid||p.yt)&&!p.loop?' vid':''}">${p.loop
     ? `<video class="lp" src="${esc(p.loop)}" poster="img/${p.id}-t.webp" aria-label="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" muted loop playsinline preload="none"></video>`
     : `<img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy">`}</div>
-  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p></button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
+  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p>${p.by?`<p class="by">${esc(p.by.join(' '))}</p>`:''}</button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
 const covers = Object.fromEntries(Object.entries(COVER).map(([id,c]) => { const d = document.createElement('div'); d.className = 'tw';
@@ -675,7 +692,7 @@ const show = id => {
   $('#vpic').scrollTop = 0;
   $('#vk').textContent = CATS[p.cat];
   $('#vt').textContent = p.t;
-  $('#vd').innerHTML = `<dt>Client</dt><dd>${esc(p.c)}</dd><dt>Role</dt><dd>${esc(p.r)}</dd>`;
+  $('#vd').innerHTML = `<dt>Client</dt><dd>${esc(p.c)}</dd><dt>Role</dt><dd>${esc(p.r)}</dd>${p.by?`<dt>${esc(p.by[0])}</dt><dd>${esc(p.by[1])}</dd>`:''}`;
   $('#vdesc').textContent = p.d;
   const cs = CASE[p.id]; $('#vcs').hidden = !cs; if(cs) $('#vcs').href = '#'+cs;
   const sib = cs ? W.filter(q => CASE[q.id]===cs && q.id!==p.id) : [];
@@ -712,10 +729,11 @@ const route = () => {
   const pg = PAGES.includes(h) ? h : (SUB[h] || null);
   if(pg && view.classList.contains('open')) close(true);
   home.hidden = !!pg; stopFilms();
-  /* a campaign link shows that one story; the Case Studies tab shows them all */
+  /* the Case Studies tab opens on the covers; each cover or campaign link shows that one story */
   const solo = pg==='case-studies' && h!==pg ? document.getElementById(h).closest('.cs') : null;
   $('#pg-case-studies').classList.toggle('solo', !!solo);
-  document.querySelectorAll('.cs').forEach(a => a.hidden = !!solo && a!==solo);
+  document.querySelectorAll('.cs').forEach(a => a.hidden = a!==solo);
+  $('#csindex').hidden = !!solo;
   document.querySelectorAll('.page').forEach(el => el.hidden = el.id !== 'pg-'+pg);
   document.querySelectorAll('.nav a').forEach(a => {
     const t = a.getAttribute('href').slice(1);
