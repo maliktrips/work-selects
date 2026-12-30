@@ -111,8 +111,6 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 button.btn{appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}.view .nav2 .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-size:15px;color:var(--ink)}.view .nav2 .btn:hover{border-color:var(--mint);color:var(--mint)}
 
 /* panel viewer: one case study at a time */
-.pztip{text-align:center;color:var(--soft);font-size:14px;margin:-14px 0 20px}
-#pg-case-studies:not(.solo) .cs ~ .cs .pztip{display:none}
 .pzo{cursor:zoom-in}.pzo:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .pz{position:fixed;inset:0;z-index:60;background:#000;display:none;overflow:hidden}.pz.open{display:block}
 .pz .st{position:absolute;inset:52px 0 56px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -123,9 +121,9 @@ button.btn{appearance:none;border:0;padding:0;background:none;color:inherit;font
 .pz .nm{font-size:14px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz .nm small{color:var(--soft);font-size:13px;margin-left:8px}
 .pz button{appearance:none;border:0;background:none;color:var(--ink);font:500 15px/1 inherit;font-family:inherit;min-width:44px;min-height:44px;padding:0 6px;cursor:pointer}.pz button:hover{color:var(--mint)}.pz button:disabled{opacity:.25;cursor:default;color:var(--ink)}
 .pz .cx{font-size:26px;flex:none}.pz .ct{color:var(--soft);font-size:14px}
-.pz .tn{position:absolute;left:50%;top:calc(50% + 50vw*9/16 + 22px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--soft);font-size:14px;opacity:0;visibility:hidden}
-.pz .tn.on{visibility:visible;animation:pzin .8s ease .5s forwards}.pz .tn svg{width:26px;height:26px;overflow:visible}.pz .tn.on .ph1{transform-origin:12px 12px;animation:pzturn 2.6s ease-in-out 1s 2}
-.pz .tn.side{left:auto;right:58px;top:4px;transform:none}.pz .tn.side span{display:none}
+.pz .tn{position:absolute;left:50%;top:calc(50% + 50vw*9/16 + 22px);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;color:var(--soft);opacity:0;visibility:hidden}
+.pz .tn.on{visibility:visible;animation:pzin .8s ease .5s forwards}.pz .tn svg{width:34px;height:34px;overflow:visible}.pz .tn.on .ph1{transform-origin:12px 12px;animation:pzturn 2.6s ease-in-out 1s 2}
+.pz .tn.side{left:auto;right:58px;top:4px;transform:none}
 @keyframes pzin{to{opacity:1}}@keyframes pzturn{0%,15%{transform:rotate(0)}50%,75%{transform:rotate(90deg)}100%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.pz .tn.on{animation:none;opacity:1}.pz .tn.on .ph1{animation:none}}
 @media(max-height:480px){.pz .st{inset:0 56px}.pz .top{left:auto;width:56px;padding:4px;justify-content:center}.pz .nm{display:none}.pz .bot{height:44px;pointer-events:none;padding:0 4px}.pz .bot button{pointer-events:auto;font-size:0}.pz .bot button::before{font-size:22px}.pz .bp::before{content:'←'}.pz .bn::before{content:'→'}.pz .ct{display:none}}
@@ -538,7 +536,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
   <div class="st"></div>
   <div class="top"><span class="nm" aria-live="polite"></span><button class="cx" aria-label="Back to the case study">×</button></div>
   <div class="bot"><button class="bp">← Previous</button><span class="ct"></span><button class="bn">Next →</button></div>
-  <button class="tn" aria-label="Turn the slide sideways"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ph1"><rect x="8" y="5" width="8" height="14" rx="1.8"/><path d="M11.2 16.8h1.6"/></g><path d="M16.5 1.6a10.6 10.6 0 0 1 6 6.2M22.9 4.6l-.4 3.2-3-.9M7.5 22.4a10.6 10.6 0 0 1-6-6.2M1.1 19.4l.4-3.2 3 .9"/></svg><span>Turn your phone for a bigger view</span></button>
+  <button class="tn" aria-label="Turn the slide sideways"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ph1"><rect x="8" y="5" width="8" height="14" rx="1.8"/><path d="M11.2 16.8h1.6"/></g><path d="M16.5 1.6a10.6 10.6 0 0 1 6 6.2M22.9 4.6l-.4 3.2-3-.9M7.5 22.4a10.6 10.6 0 0 1-6-6.2M1.1 19.4l.4-3.2 3 .9"/></svg></button>
 </div>
 
 <script>
@@ -754,8 +752,6 @@ document.querySelectorAll('.cs').forEach(cs => {
       el.addEventListener('click', () => pzOpen(items,i,el));
       el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pzOpen(items,i,el); } }); });
   });
-  const tip = document.createElement('p'); tip.className = 'pztip'; tip.textContent = matchMedia('(hover:hover)').matches ? 'Click any panel to enlarge it' : 'Tap any panel to enlarge it, then turn your phone';
-  cs.querySelector('.facts').after(tip);
 });
 const pzShow = i => {
   pi = i; const it = pg[i], tn = pz.querySelector('.tn'); stopFilms(); reset = () => {};
