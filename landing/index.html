@@ -31,6 +31,15 @@ html,body{margin:0;height:100%;background:#000;color:#bfeeea;font:300 14px/1.4 S
 #flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#eaffff 0%,var(--fc,#24e0d9) 35%,rgba(0,0,0,0) 75%);mix-blend-mode:screen}
 #hint{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font:500 9px/1.4 Sora,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.85;transition:opacity .6s;pointer-events:none;padding:0 16px}
 #hint.off{opacity:0}
+/* the opening view: explore hint and the way back to the regular site share one line */
+#foot{position:fixed;z-index:7;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;pointer-events:none}
+#foot:not(.far) #std{display:none}
+#foot.far #hint{position:static;padding:0 14px 0 0;white-space:nowrap}
+#std{display:flex;align-items:center;min-height:44px;padding:0 0 0 14px;position:relative;font:500 9px/1.4 Sora,system-ui,sans-serif;letter-spacing:.1em;color:#fff;text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#std::before{content:"";position:absolute;left:0;top:50%;height:12px;margin-top:-6px;border-left:1px solid rgba(255,255,255,.35)}
+#std span{border-bottom:1px solid rgba(255,255,255,.45);padding:4px 0 3px;transition:border-color .2s}#std:hover span{border-color:#fff}
+#std:focus-visible{outline:2px solid #9fe6f2;outline-offset:-4px;border-radius:4px}
+#std.on{opacity:1;visibility:visible;pointer-events:auto}
 #hint.gone{opacity:0;transition:opacity 1.2s}
 #msg{position:fixed;inset:0;display:grid;place-items:center;color:#4e8783}
 </style>
@@ -168,7 +177,8 @@ html,body{margin:0;height:100%;background:#000;color:#bfeeea;font:300 14px/1.4 S
 #pdots button:focus-visible{outline:1px solid #9fe6f2;border-radius:50%}
 </style>
 <div id="welcome">WELCOME</div>
-<div id="hint" class="off">Drag to turn · Tap to warp out</div>
+<div id="foot"><div id="hint" class="off">Drag to turn · Tap to warp out</div>
+<a id="std" href="https://maliktrips.com/" aria-label="Go to the standard site, maliktrips.com"><span>STANDARD SITE ↗</span></a></div>
 <style>
 #lb{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
   padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(1,6,10,.95);opacity:0;pointer-events:none;transition:opacity .35s}
@@ -251,7 +261,7 @@ html,body{margin:0;height:100%;background:#000;color:#bfeeea;font:300 14px/1.4 S
 <script type="module">
 import * as THREE from 'three';
 {
-const canvas=document.getElementById('c'),hint=document.getElementById('hint'),flash=document.getElementById('flash');
+const canvas=document.getElementById('c'),hint=document.getElementById('hint'),std=document.getElementById('std'),foot=document.getElementById('foot'),flash=document.getElementById('flash');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 const PRMAX=Math.min(devicePixelRatio,2.5),PRMIN=PRMAX; /* always full sharpness */let blurHold=true,PR=Math.min(1,PRMAX);renderer.setPixelRatio(PR);   // while the scene is blurred nobody can see fine detail, so draw it light; full sharpness returns as the blur clears
@@ -711,6 +721,7 @@ function placeLabels(dt){cam.updateMatrixWorld();upv.setFromMatrixColumn(cam.mat
     u.dk=(u.dk||0)+(td-(u.dk||0))*kk;sp.material.color.setRGB(1-0.93*u.dk,1-0.95*u.dk,1-0.96*u.dk);
     u.a+=(t-u.a)*Math.min(1,dt*7);sp.visible=u.a>0.01;sp.material.opacity=u.a;}
   const nm=state==='near'?P[cur].name||'':'';if(ptitle.textContent!==nm&&nm)ptitle.textContent=nm;ptitle.classList.toggle('on',!!nm);
+  {const far=state==='far'&&!warp,on=far&&!hint.classList.contains('off')&&!panelOpen();if(std.classList.contains('on')!==on)std.classList.toggle('on',on);const fl=foot.classList;if(far&&!fl.contains('far'))fl.add('far');else if(state==='near'&&fl.contains('far'))fl.remove('far');}
   // Full list only with the artwork ring out; socials link under the front badge
   {const on=state==='near'&&cur===CRED&&openK>0.55&&!panelOpen(),cr=document.getElementById('cred');if(cr.classList.contains('on')!==on){cr.classList.toggle('on',on);cr.setAttribute('aria-hidden',!on);cr.querySelector('.win').tabIndex=on?0:-1;if(!on){cr.querySelector('.deck').scrollLeft=0;window.credGo&&credGo(0);}}}
   {const on=state==='near'&&cur===ABOUT&&openK>0.55&&!panelOpen();const ab=document.getElementById('about');if(ab.classList.contains('on')!==on){ab.classList.toggle('on',on);ab.setAttribute('aria-hidden',!on);}}
