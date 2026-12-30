@@ -139,7 +139,7 @@ html,body{margin:0;height:100%;background:#000;color:#bfeeea;font:300 14px/1.4 S
 <div id="mhint" aria-hidden="true">CONTACT</div>
 <div id="cred" aria-hidden="true">
   <p class="line">Creative direction across 30+ global retail locations.</p>
-  <div class="deck" aria-label="Credentials, swipe for more">
+  <div class="deck" aria-label="Portfolio, swipe for more">
     <div class="card" data-k="0" data-go="CASE STUDIES ↗"><a class="win" href="https://maliktrips.com/#case-studies" target="_blank" rel="noopener" tabindex="-1" aria-label="Open case studies on maliktrips.com"><div class="bar"><i></i><i></i><i></i><span>maliktrips.com/case-studies</span></div><img src="cs.jpg" alt="Case study summary: LUISAVIAROMA, The Perfect Day"></a></div>
     <div class="card side" data-k="1" data-go=""><div class="res"><div class="bar"><i></i><i></i><i></i><span>résumé</span></div><div class="body">
       <b>RÉSUMÉ</b>
@@ -266,7 +266,7 @@ const P=[
  {name:'ABOUT',tex:'tex0.webp',r:5.6,a:1.55,sp:0.040,size:1.0, spin:0.07,rim:[0x24e0d9,0.0], halo:[0x24e0d9,0.85],fc:'#24e0d9'},
  {name:'ARTWORK',tex:'tex1.webp',r:8.6,a:3.9, sp:0.029,size:1.15,spin:0.05,rim:[0xd2f6fa,0.45],halo:[0x9fe6f2,0.85],fc:'#9fe6f2'},
  {name:'SOCIALS',tex:'tex2.webp',r:11.6,a:5.4, sp:0.022,size:0.9, spin:0.09,rim:[0xff2e24,0.55],halo:[0xff3a1e,0.75],fc:'#ff5a2e'},
- {name:'CREDENTIALS',tex:'tex3.webp',r:14.6,a:0.6, sp:0.016,size:1.05,spin:0.06,rim:[0x2a12ff,0.55],halo:[0x4a3bff,0.9], fc:'#5b4dff'},
+ {name:'PORTFOLIO',tex:'tex3.webp',r:14.6,a:0.6, sp:0.016,size:1.05,spin:0.06,rim:[0x2a12ff,0.55],halo:[0x4a3bff,0.9], fc:'#5b4dff'},
  {name:'',tex:'moon1.webp',parent:0,face:0,lit:-2.25,locked:true,r:0,a:0,sp:0,size:0.3,spin:0,rim:[0x5fc8ff,0.38],halo:[0xffb89a,0.0],fc:'#ffb89a'}];   // the moon: opens contact, no label
 const surfV=`varying vec2 vUv;varying vec3 vN,vV;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
 const surfF=`uniform sampler2D map;uniform vec3 rimC,sunC;uniform float rimA,uA,uB;varying vec2 vUv;varying vec3 vN,vV;
@@ -401,7 +401,7 @@ const socCards=SOCIALS.map((it,k)=>{const cv=document.createElement('canvas');cv
   const m=new THREE.Mesh(cardGeo,new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:0,side:THREE.DoubleSide}));
   m.visible=false;m.renderOrder=1;m.userData={k,aspect:1,h:1.55,cv,it,t};scene.add(m);return m;});
 const RINGS={1:artCards,2:socCards};
-let introT=null;const REVEAL=[0,1,3,2]; // ABOUT, ARTWORK, CREDENTIALS, SOCIALS
+let introT=null;const REVEAL=[0,1,3,2]; // ABOUT, ARTWORK, PORTFOLIO, SOCIALS
 const ABOUT=0,CRED=3,CONTACT=4,openable=i=>!!RINGS[i]||i===ABOUT||i===CRED||i===CONTACT;
 const ringCards=()=>RINGS[cur]||artCards;
 const TAU_=Math.PI*2;
