@@ -106,15 +106,13 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 @media(max-width:560px){.outcome{grid-template-columns:1fr;gap:20px}}
 
 .tile p.by{font-size:13px;opacity:.85}.rp-by{color:#a9a8a4;font-size:14px;margin:clamp(10px,1.4vw,16px) 0 0}
-.say{display:none}@media(max-width:700px){.say{display:block;padding:10px 2px 14px;color:#cfd5d3;font-size:15px;line-height:1.5}.say b{display:block;color:var(--mint);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}.say span{display:block;margin-top:6px}}
-.csindex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,44px) 22px;max-width:1100px;margin:8px auto 0}.csindex[hidden]{display:none}
-.csindex a{text-decoration:none}.csindex img{display:block;width:100%;height:auto;border-radius:4px;transition:opacity .3s}.csindex a:hover img{opacity:.85}.csindex h2{font-size:clamp(17px,1.7vw,21px);font-weight:600;margin:12px 0 2px}.csindex p{margin:0;color:var(--mint);font-size:15px}
+.say{display:none}
 .csmail{text-align:center;margin:clamp(40px,5vw,64px) 0 0}.csmail a{color:var(--mint);text-decoration:none;font-size:16px;display:inline-flex;min-height:44px;align-items:center}.csmail a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:560px){.csindex{grid-template-columns:1fr}}
 button.btn{appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}.view .nav2 .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-size:15px;color:var(--ink)}.view .nav2 .btn:hover{border-color:var(--mint);color:var(--mint)}
 
 /* panel viewer: one case study at a time */
 .pztip{text-align:center;color:var(--soft);font-size:14px;margin:-14px 0 20px}
+#pg-case-studies:not(.solo) .cs ~ .cs .pztip{display:none}
 .pzo{cursor:zoom-in}.pzo:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .pz{position:fixed;inset:0;z-index:60;background:#000;display:none;overflow:hidden}.pz.open{display:block}
 .pz .st{position:absolute;inset:52px 0 56px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -234,12 +232,6 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
 
 <section class="page" id="pg-case-studies" hidden><div class="in">
   <h1 class="sr">Case studies</h1>
-  <div class="csindex" id="csindex">
-    <a href="#luisaviaroma"><img src="img/cov/perfect-day.webp" alt="" width="1100" height="825"><h2>LUISAVIAROMA x MSFTSrep</h2><p>“The Perfect Day”</p></a>
-    <a href="#new-balance"><img src="img/cov/nb.webp" alt="" width="1100" height="825"><h2>New Balance x MSFTSrep</h2><p>“0.01”</p></a>
-    <a href="#fw21"><img src="img/cov/fw21.webp" alt="" width="950" height="712"><h2>MSFTSrep Fall/Winter 2021</h2><p>“Untitled”</p></a>
-    <a href="#samsung"><img src="img/cov/samsung.webp" alt="" width="1100" height="825"><h2>Samsung Galaxy x MSFTSrep</h2><p>Eco-Conscious Accessories</p></a>
-  </div>
   <article class="cs" id="luisaviaroma">
   <h2 class="ptitle cst">LUISAVIAROMA x MSFTSrep<span>“The Perfect Day”</span></h2>
     <dl class="facts">
@@ -762,7 +754,7 @@ document.querySelectorAll('.cs').forEach(cs => {
       el.addEventListener('click', () => pzOpen(items,i,el));
       el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pzOpen(items,i,el); } }); });
   });
-  const tip = document.createElement('p'); tip.className = 'pztip'; tip.textContent = (matchMedia('(hover:hover)').matches ? 'Click' : 'Tap') + ' any panel to enlarge it';
+  const tip = document.createElement('p'); tip.className = 'pztip'; tip.textContent = matchMedia('(hover:hover)').matches ? 'Click any panel to enlarge it' : 'Tap any panel to enlarge it, then turn your phone';
   cs.querySelector('.facts').after(tip);
 });
 const pzShow = i => {
@@ -834,11 +826,10 @@ const route = () => {
   if(pg && view.classList.contains('open')) close(true);
   pzHide();
   home.hidden = !!pg; stopFilms();
-  /* the Case Studies tab opens on the covers; each cover or campaign link shows that one story */
+  /* a campaign link shows that one story; the Case Studies tab shows them all */
   const solo = pg==='case-studies' && h!==pg ? document.getElementById(h).closest('.cs') : null;
   $('#pg-case-studies').classList.toggle('solo', !!solo);
-  document.querySelectorAll('.cs').forEach(a => a.hidden = a!==solo);
-  $('#csindex').hidden = !!solo;
+  document.querySelectorAll('.cs').forEach(a => a.hidden = !!solo && a!==solo);
   document.querySelectorAll('.page').forEach(el => el.hidden = el.id !== 'pg-'+pg);
   document.querySelectorAll('.nav a').forEach(a => {
     const t = a.getAttribute('href').slice(1);
