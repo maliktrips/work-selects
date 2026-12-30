@@ -113,6 +113,20 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 @media(max-width:560px){.csindex{grid-template-columns:1fr}}
 button.btn{appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}.view .nav2 .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-size:15px;color:var(--ink)}.view .nav2 .btn:hover{border-color:var(--mint);color:var(--mint)}
 
+/* panel viewer: one case study at a time */
+.pztip{text-align:center;color:var(--soft);font-size:14px;margin:-14px 0 20px}
+.pzo{cursor:zoom-in}.pzo:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.pz{position:fixed;inset:0;z-index:60;background:#000;display:none;overflow:hidden}.pz.open{display:block}
+.pz .st{position:absolute;inset:52px 0 56px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.pz .it{position:absolute;left:50%;top:50%;max-width:none;will-change:transform;-webkit-user-drag:none;border-radius:4px}
+.pz .film{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto;width:min(100%,1100px)}.pz .film img{width:100%;height:100%;object-fit:contain;display:block}.pz .film figcaption{padding:8px 14px 0}
+.pz .top,.pz .bot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px}
+.pz .top{top:0;height:52px}.pz .bot{bottom:0;height:56px}
+.pz .nm{font-size:14px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz .nm small{color:var(--soft);font-size:13px;margin-left:8px}
+.pz button{appearance:none;border:0;background:none;color:var(--ink);font:500 15px/1 inherit;font-family:inherit;min-width:44px;min-height:44px;padding:0 6px;cursor:pointer}.pz button:hover{color:var(--mint)}.pz button:disabled{opacity:.25;cursor:default;color:var(--ink)}
+.pz .cx{font-size:26px;flex:none}.pz .ct{color:var(--soft);font-size:14px}
+@media(max-height:480px){.pz .st{inset:0 56px}.pz .top{left:auto;width:56px;padding:4px;justify-content:center}.pz .nm{display:none}.pz .bot{height:44px;pointer-events:none;padding:0 4px}.pz .bot button{pointer-events:auto;font-size:0}.pz .bot button::before{font-size:22px}.pz .bp::before{content:'←'}.pz .bn::before{content:'→'}.pz .ct{display:none}}
+
 /* docs, contact */
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .doc{border:1px solid var(--line);border-radius:6px;padding:26px;background:var(--card);display:flex;flex-direction:column;gap:12px}
@@ -523,6 +537,12 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:
   </aside>
 </div>
 
+<div class="pz" id="pz" role="dialog" aria-modal="true" aria-label="Enlarged panel">
+  <div class="st"></div>
+  <div class="top"><span class="nm" aria-live="polite"></span><button class="cx" aria-label="Back to the case study">×</button></div>
+  <div class="bot"><button class="bp">← Previous</button><span class="ct"></span><button class="bn">Next →</button></div>
+</div>
+
 <script>
 {
 /* Contact: fill these in and they appear on the page. */
@@ -534,8 +554,8 @@ const inCat = (p,f) => (p.cats||[p.cat]).includes(f);
 const CASE = {'perfect-day':'luisaviaroma','nb-movie':'new-balance','wheatpaste':'new-balance','nb-nyc-flyer':'new-balance','nb-msftsrep-digital':'new-balance','msftsrep-fw21-films':'fw21','ui-fw21':'fw21','gr8-japan':'fw21'};
 /* a campaign with two or more pieces in a tab shows there as one tile that opens its full story */
 const COVER = {
-  'new-balance':{img:'wheatpaste',w:720,h:960,t:'NB 0.01 Campaign',s:'New Balance x MSFTSrep · Films, wheatpaste, launch flyer, short-form video'},
-  fw21:{img:'msftsrep-fw21-films',w:720,h:401,t:'MSFTSrep FW21 Campaign',s:'MSFTSrep · Films, website, Selfridges and GR8 shop floors'}};
+  'new-balance':{img:'wheatpaste',w:720,h:960,t:'NB 0.01 Campaign',s:'New Balance x MSFTSrep · Films, wheatpaste, launch flyer, short-form video',by:'Wheatpaste photos by Alyx Fabrega'},
+  fw21:{img:'msftsrep-fw21-films',w:720,h:401,t:'MSFTSrep FW21 Campaign',s:'MSFTSrep · Films, website, Selfridges and GR8 shop floors',by:'Films shot by 490TX'}};
 const CATS = {apparel:'Apparel', ads:'Ads', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
  {id:'vision-merch',only:'apparel',t:'Jaden Smith’s Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
@@ -620,7 +640,7 @@ const tiles = W.map(p => `<div class="tw"><button class="tile" data-open="${p.id
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
 const covers = Object.fromEntries(Object.entries(COVER).map(([id,c]) => { const d = document.createElement('div'); d.className = 'tw';
-  d.innerHTML = `<a class="tile cover" href="#${id}"><div class="ph"><img src="img/${c.img}-t.webp" alt="" width="${c.w}" height="${c.h}" loading="lazy"></div><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><span class="camp">See the full campaign →</span></a>`;
+  d.innerHTML = `<a class="tile cover" href="#${id}"><div class="ph"><img src="img/${c.img}-t.webp" alt="" width="${c.w}" height="${c.h}" loading="lazy"></div><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p>${c.by?`<p class="by">${esc(c.by)}</p>`:''}<span class="camp">See the full campaign →</span></a>`;
   return [id,d]; }));
 const inTab = (p,f) => f==='all' ? !p.only : inCat(p,f);
 const grouped = (p,f) => { const c = CASE[p.id]; return !!COVER[c] && W.filter(q => CASE[q.id]===c && inTab(q,f)).length > 1; };
@@ -722,12 +742,84 @@ let sx = null;
 $('#vpic').addEventListener('touchstart', e => { sx = e.target.closest('video') ? null : e.touches[0].clientX; }, {passive:true});
 $('#vpic').addEventListener('touchend', e => { if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>60) step(dx<0?1:-1); sx=null; });
 
+/* Panel viewer. Tap a panel to enlarge it, then swipe through that one case study; it stops at both ends.
+   On an upright phone the wide slides turn sideways so their words fill the screen. Pinch or double-tap zooms. */
+const pz = $('#pz'), pst = pz.querySelector('.st'); let pg = [], pi = 0, pzFrom = null, pzY = 0, pzPushed = false, reset = () => {};
+document.querySelectorAll('.cs').forEach(cs => {
+  const groups = [cs, ...cs.querySelectorAll('.addon')];
+  groups.forEach(g => {
+    const items = [...g.querySelectorAll('.slide > img, .pressbox img, .rp img')].filter(el => (el.closest('.addon')||cs) === g).map(el => {
+      const rp = el.closest('.rp'), film = el.closest('.film'), by = rp && rp.querySelector('.rp-by'), say = el.parentNode.querySelector('.say b');
+      return {el, film, slide:!rp && !el.closest('.pressbox'), name: rp ? rp.querySelector('.rp-bar span').textContent : el.closest('.pressbox') ? 'Press' : say ? say.textContent : 'Summary', by: by ? by.textContent : ''}; });
+    items.forEach((it,i) => { if(it.film) return; const el = it.el;
+      el.classList.add('pzo'); el.tabIndex = 0; el.setAttribute('role','button'); el.setAttribute('aria-label','Enlarge: '+el.alt);
+      el.addEventListener('click', () => pzOpen(items,i,el));
+      el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pzOpen(items,i,el); } }); });
+  });
+  const tip = document.createElement('p'); tip.className = 'pztip'; tip.textContent = (matchMedia('(hover:hover)').matches ? 'Click' : 'Tap') + ' any panel to enlarge it';
+  cs.querySelector('.facts').after(tip);
+});
+const pzShow = i => {
+  pi = i; const it = pg[i]; stopFilms(); reset = () => {};
+  pz.querySelector('.nm').innerHTML = esc(it.name) + (it.by ? `<small>${esc(it.by)}</small>` : '');
+  pz.querySelector('.ct').textContent = `${i+1} of ${pg.length}`;
+  pz.querySelector('.bp').disabled = i===0; pz.querySelector('.bn').disabled = i===pg.length-1;
+  if(it.film){ const f = it.film.cloneNode(true); f.querySelectorAll('iframe').forEach(x => x.remove()); f.querySelector('.fp').hidden = false; pst.replaceChildren(f); return; }
+  const im = new Image(); im.className = 'it'; im.alt = it.el.alt; im.draggable = false; im.src = it.el.getAttribute('src'); pst.replaceChildren(im);
+  const R = it.el.getAttribute('width') / it.el.getAttribute('height');
+  let z = 1, x = 0, y = 0, bw = 0, bh = 0, turn = false;
+  const put = () => { const mx = Math.max(0,(bw*z-pst.clientWidth)/2), my = Math.max(0,(bh*z-pst.clientHeight)/2); x = Math.max(-mx,Math.min(mx,x)); y = Math.max(-my,Math.min(my,y));
+    im.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${z})${turn?' rotate(90deg)':''}`; };
+  const fit = () => { const W = pst.clientWidth, H = pst.clientHeight; turn = it.slide && W < 700 && H > W;
+    const w = turn ? Math.min(H-8, W*R) : Math.min(W, H*R, it.el.getAttribute('width')*1.4), h = w/R;
+    im.style.width = w+'px'; im.style.height = h+'px'; bw = turn ? h : w; bh = turn ? w : h; z = 1; x = y = 0; put(); };
+  const zoom = (nz,px,py) => { nz = Math.max(1,Math.min(5,nz)); const k = nz/z; x = px-(px-x)*k; y = py-(py-y)*k; z = nz; put(); };
+  reset = Object.assign(fit, {zoom, scale:() => z, pan:(dx,dy) => { x += dx; y += dy; put(); }});
+  fit();
+  [i-1,i+1].forEach(k => { if(pg[k] && !pg[k].film) new Image().src = pg[k].el.getAttribute('src'); });
+};
+const pzStep = d => { const n = pi+d; if(n>=0 && n<pg.length) pzShow(n); };
+const pzOpen = (items,i,from) => { pg = items; pzFrom = from; pzY = scrollY; pz.classList.add('open'); document.body.style.overflow = 'hidden';
+  try { history.pushState({pz:1},'',location.href); pzPushed = true; } catch(e) { pzPushed = false; }
+  pzShow(i); pz.querySelector('.cx').focus({preventScroll:true}); };
+const pzHide = () => { if(!pz.classList.contains('open')) return; stopFilms(); pz.classList.remove('open'); pst.replaceChildren(); reset = () => {}; document.body.style.overflow = ''; pzPushed = false; if(pzFrom) pzFrom.focus({preventScroll:true}); const y = pzY, h = location.hash, keep = () => { if(location.hash===h) window.scrollTo({top:y,behavior:'instant'}); }; keep(); setTimeout(keep,60); };
+const pzClose = () => { const back = pzPushed; pzHide(); if(back) history.back(); };
+window.addEventListener('popstate', pzHide);
+window.addEventListener('resize', () => { if(pz.classList.contains('open')) reset(); });
+pz.querySelector('.cx').addEventListener('click', pzClose);
+pz.querySelector('.bp').addEventListener('click', () => pzStep(-1));
+pz.querySelector('.bn').addEventListener('click', () => pzStep(1));
+document.addEventListener('keydown', e => { if(!pz.classList.contains('open')) return;
+  if(e.key==='Escape') pzClose(); if(e.key==='ArrowRight') pzStep(1); if(e.key==='ArrowLeft') pzStep(-1);
+  if(e.key==='Tab'){ const f = [...pz.querySelectorAll('button:not(:disabled),a[href]')], a = document.activeElement, k = f.indexOf(a); e.preventDefault(); f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } });
+{ const pts = new Map(); let sx=0, sy=0, multi=false, dist=0, z0=1, lastTap=0, moved=false;
+  const mid = e => { const b = pst.getBoundingClientRect(); return [e.clientX-b.left-b.width/2, e.clientY-b.top-b.height/2]; };
+  const two = () => { const [a,b] = [...pts.values()]; return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY), c:mid({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2})}; };
+  pst.addEventListener('pointerdown', e => { if(pts.size===0){ multi = moved = false; sx = e.clientX; sy = e.clientY; } pts.set(e.pointerId,e);
+    if(!e.target.closest('.film')) try { pst.setPointerCapture(e.pointerId); } catch(_){}
+    if(pts.size===2 && reset.zoom){ multi = true; dist = two().d; z0 = reset.scale(); } });
+  pst.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if(!p) return; const dx = e.clientX-p.clientX, dy = e.clientY-p.clientY; pts.set(e.pointerId,e);
+    if(Math.hypot(e.clientX-sx,e.clientY-sy)>10) moved = true;
+    if(!reset.zoom) return;
+    if(pts.size===2){ const t = two(); reset.zoom(z0*t.d/dist,t.c[0],t.c[1]); } else if(reset.scale()>1.01) reset.pan(dx,dy); });
+  const up = e => { if(!pts.delete(e.pointerId) || pts.size || e.type==='pointercancel') return;
+    const dx = e.clientX-sx, dy = e.clientY-sy, zoomed = reset.zoom && reset.scale()>1.01;
+    if(multi) return;
+    /* either direction works, because a slide can be held sideways */
+    if(!zoomed && Math.max(Math.abs(dx),Math.abs(dy))>45){ pzStep((Math.abs(dx)>Math.abs(dy)?dx:dy)<0 ? 1 : -1); lastTap = 0; return; }
+    if(moved || !reset.zoom) return;
+    if(e.timeStamp-lastTap<320){ if(zoomed) reset(); else reset.zoom(2.4,...mid(e)); lastTap = 0; } else lastTap = e.timeStamp; };
+  pst.addEventListener('pointerup', up); pst.addEventListener('pointercancel', up);
+  pst.addEventListener('dragstart', e => e.preventDefault());
+  pst.addEventListener('click', e => { if(moved){ e.preventDefault(); e.stopPropagation(); } }, true); }
+
 const PAGES = ['case-studies','resume']; const SUB = {luisaviaroma:'case-studies','new-balance':'case-studies',samsung:'case-studies',fw21:'case-studies'};
 const home = $('#top'), foot = document.querySelector('footer');
 const route = () => {
   const h = location.hash.slice(1);
   const pg = PAGES.includes(h) ? h : (SUB[h] || null);
   if(pg && view.classList.contains('open')) close(true);
+  pzHide();
   home.hidden = !!pg; stopFilms();
   /* the Case Studies tab opens on the covers; each cover or campaign link shows that one story */
   const solo = pg==='case-studies' && h!==pg ? document.getElementById(h).closest('.cs') : null;
