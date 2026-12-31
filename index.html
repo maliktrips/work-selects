@@ -599,7 +599,7 @@ const W = [
   d:'Original digital illustration on sustainability, shown at Coachella 2022 as one of the headlining artists in the Art of Recycling showcase.'},
  {id:'msftsrep-brand-guidelines',t:'MSFTSrep Brand Guidelines',sub:'Global Brand Director',c:'MSFTSrep',cat:'fashion',r:'Global Brand Director',w:2443,h:1623,
   d:'Sample spreads from the MSFTSrep brand guidelines: logo use, typography and imagery.'},
- {id:'msftsrep-trippy21-film',t:'MSFTSrep Trippy Summer ’21 Film',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Lead',by:['Shot by','490tx & MALIK TRIPS'],yt:'Xss18GeRHKg',l:'Trippy Summer ’21',w:934,h:708,
+ {id:'msftsrep-trippy21-film',t:'MSFTSrep Trippy Summer ’21 Film',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Creative Lead',by:['Shot by','490tx & MALIK TRIPS'],ed:'MALIK TRIPS',yt:'Xss18GeRHKg',l:'Trippy Summer ’21',w:934,h:708,
   d:'Campaign film for the MSFTSrep Trippy Summer 2021 collection, with the painted Trippy Summer bus.'},
  {id:'perfect-day',t:'“The Perfect Day” In-Store Launch Flyers',c:'LUISAVIAROMA x MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Lead Creative Producer',w:1092,h:1545,
   d:'Trippy Summer Store flyers for The Perfect Day in-store launch.'},
@@ -632,7 +632,7 @@ const tiles = W.map(p => `<div class="tw"><button class="tile" data-open="${p.id
   <div class="ph${(p.vid||p.yt)&&!p.loop?' vid':''}">${p.loop
     ? `<video class="lp" src="${esc(p.loop)}" poster="img/${p.id}-t.webp" aria-label="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" muted loop playsinline preload="none"></video>`
     : `<img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy">`}</div>
-  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p>${p.by?`<p class="by">${esc(p.by.join(' '))}</p>`:''}</button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
+  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p>${p.by?`<p class="by">${esc(p.by.join(' '))}</p>`:''}${p.ed?`<p class="by">Edit by ${esc(p.ed)}</p>`:''}</button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
 const covers = Object.fromEntries(Object.entries(COVER).map(([id,c]) => { const d = document.createElement('div'); d.className = 'tw';
@@ -708,7 +708,7 @@ const show = id => {
   $('#vpic').scrollTop = 0;
   $('#vk').textContent = CATS[p.cat];
   $('#vt').textContent = p.t;
-  $('#vd').innerHTML = `<dt>Client</dt><dd>${esc(p.c)}</dd><dt>Role</dt><dd>${esc(p.r)}</dd>${p.by?`<dt>${esc(p.by[0])}</dt><dd>${esc(p.by[1])}</dd>`:''}`;
+  $('#vd').innerHTML = `<dt>Client</dt><dd>${esc(p.c)}</dd><dt>Role</dt><dd>${esc(p.r)}</dd>${p.by?`<dt>${esc(p.by[0])}</dt><dd>${esc(p.by[1])}</dd>`:''}${p.ed?`<dt>Edit by</dt><dd>${esc(p.ed)}</dd>`:''}`;
   $('#vdesc').textContent = p.d;
   const cs = CASE[p.id]; $('#vcs').hidden = !cs; if(cs) $('#vcs').href = '#'+cs;
   const sib = cs ? W.filter(q => CASE[q.id]===cs && q.id!==p.id) : [];
