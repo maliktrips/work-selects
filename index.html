@@ -554,7 +554,7 @@ const COVER = {
   fw21:{img:'msftsrep-fw21-films',w:720,h:401,t:'MSFTSrep FW21 Campaign',s:'MSFTSrep · Films, website, Selfridges and GR8 shop floors',by:'Films shot by 490tx'}};
 const CATS = {apparel:'Apparel', ads:'Ads', fashion:'Fashion + Retail', music:'Music + Tour', art:'Art + Identity'};
 const W = [
- {id:'vision-merch',only:'apparel',t:'Jaden Smith’s Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design',w:1200,h:675,
+ {id:'vision-merch',only:'apparel',t:'Jaden Smith’s Vision Tour Merchandise',c:'JADEN',cat:'apparel',r:'',by:['Merchandise design by','MALIK TRIPS & Jide Osifeso'],w:1200,h:675,
   d:'Tour tee and hoodie for JADEN\u2019s 2018 Vision Tour: A North American Journey. The tee stacks the tour dates, and the hoodie leaves a blank box for the wearer to write their name and a note to their future self.'},
  {id:'heart-ringer',only:'apparel',t:'“2024: A Case Study of the Effects of Young Love” Merchandise',c:'JADEN',cat:'apparel',r:'Merchandise design, photography',w:1171,h:853,
   d:'Ringer tee from the 2024: A Case Study of the Effects of Young Love merchandise, with a hand-drawn heart graphic, shot on film at Salvation Mountain.'},
@@ -589,7 +589,7 @@ const W = [
   d:'Social media rollout for the HARPER Collective x MCM luggage set: the full trio, a single case, and the monogram interior.'},
  {id:'ui-ctv3',ui:1,t:'CTV3: Day Trippers Edition Site',c:'JADEN',cat:'music',r:'Web, UI',by:['Artwork by','Jaden Smith & MALIK TRIPS'],w:720,h:1126,fw:720,fh:1437,
   d:'Mobile site for the CTV3 Day Trippers Edition release, built around hand-cut collage.'},
- {id:'msftsrep-accessories',t:'MSFTSrep Accessories Meta Campaign Ads',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Product campaign, 2023',vid:'img/spots/accessories-feed.mp4',loop:'img/spots/accessories-feed-t.mp4',w:1800,h:836,
+ {id:'msftsrep-accessories',t:'MSFTSrep Accessories Meta Campaign Ads',c:'MSFTSrep',cat:'ads',cats:['ads','apparel'],r:'Product campaign, 2023',by:['Photos by','490tx & MALIK TRIPS'],vid:'img/spots/accessories-feed.mp4',loop:'img/spots/accessories-feed-t.mp4',w:1800,h:836,
   more:[{src:'img/spots/belt-board.webp',w:874,h:1088,alt:'MSFTSrep belt worn with jeans behind an MSFTSrep skateboard'},{src:'img/spots/belt-block.webp',w:874,h:1088,alt:'MSFTSrep belt strapped to a cinder block with barbed wire'},{src:'img/spots/belt-fence.webp',w:874,h:1088,alt:'MSFTSrep belt hanging from a barbed wire fence'},{src:'img/spots/necklace.webp',w:874,h:1088,alt:'MSFTSrep logo necklace on a plain light background'},{src:'img/spots/necklace-hand.webp',w:874,h:1088,alt:'MSFTSrep necklace held forward on a thumb, backlit'},{src:'img/spots/bracelet-can.webp',w:874,h:1088,alt:'MSFTSrep beaded bracelet wrapped around a spray can'},{src:'img/spots/bracelet-tracks.webp',w:874,h:1088,alt:'MSFTSrep bracelet on a tattooed wrist beside train tracks'},{src:'img/spots/bracelet-fists.webp',w:874,h:1088,alt:'Three fists together wearing MSFTSrep bracelets'}],
   d:'Meta campaign ads for the MSFTSrep necklace, belt and bracelet, December 2023, shown as they swipe in the Instagram feed. Shot around the hardware of the street: barbed wire, cinder block, spray cans and train tracks.'},
  {id:'msftsrep-global-launch',t:'MSFTSrep Global Retail Launch Flyers',c:'MSFTSrep',cat:'fashion',cats:['fashion','ads'],r:'Campaign + Graphic Design',by:['Photos by','490tx'],w:2166,h:1802,
@@ -632,7 +632,7 @@ const tiles = W.map(p => `<div class="tw"><button class="tile" data-open="${p.id
   <div class="ph${(p.vid||p.yt)&&!p.loop?' vid':''}">${p.loop
     ? `<video class="lp" src="${esc(p.loop)}" poster="img/${p.id}-t.webp" aria-label="${esc(p.c+', '+p.t)}" width="${p.w}" height="${p.h}" muted loop playsinline preload="none"></video>`
     : `<img src="img/${p.id}-t.webp" alt="${esc(p.c+', '+p.t)}" width="${p.tw||p.w}" height="${p.th||p.h}" loading="lazy">`}</div>
-  <h3>${esc(p.t)}</h3><p>${esc(p.c)} · ${esc(p.r)}</p>${p.by?`<p class="by">${esc(p.by.join(' '))}</p>`:''}${p.ed?`<p class="by">Edit by ${esc(p.ed)}</p>`:''}</button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
+  <h3>${esc(p.t)}</h3><p>${esc(p.c)}${p.r?` · ${esc(p.r)}`:''}</p>${p.by?`<p class="by">${esc(p.by.join(' '))}</p>`:''}${p.ed?`<p class="by">Edit by ${esc(p.ed)}</p>`:''}</button>${CASE[p.id]?`<a class="camp" href="#${CASE[p.id]}" aria-label="See the full campaign: ${esc(p.t)}">See the full campaign →</a>`:''}</div>`);
 const holder = document.createElement('div'); holder.innerHTML = tiles.join('');
 const tileEls = [...holder.children];
 const covers = Object.fromEntries(Object.entries(COVER).map(([id,c]) => { const d = document.createElement('div'); d.className = 'tw';
@@ -708,7 +708,7 @@ const show = id => {
   $('#vpic').scrollTop = 0;
   $('#vk').textContent = CATS[p.cat];
   $('#vt').textContent = p.t;
-  $('#vd').innerHTML = `<dt>Client</dt><dd>${esc(p.c)}</dd><dt>Role</dt><dd>${esc(p.r)}</dd>${p.by?`<dt>${esc(p.by[0])}</dt><dd>${esc(p.by[1])}</dd>`:''}${p.ed?`<dt>Edit by</dt><dd>${esc(p.ed)}</dd>`:''}`;
+  $('#vd').innerHTML = `<dt>Client</dt><dd>${esc(p.c)}</dd>${p.r?`<dt>Role</dt><dd>${esc(p.r)}</dd>`:''}${p.by?`<dt>${esc(p.by[0])}</dt><dd>${esc(p.by[1])}</dd>`:''}${p.ed?`<dt>Edit by</dt><dd>${esc(p.ed)}</dd>`:''}`;
   $('#vdesc').textContent = p.d;
   const cs = CASE[p.id]; $('#vcs').hidden = !cs; if(cs) $('#vcs').href = '#'+cs;
   const sib = cs ? W.filter(q => CASE[q.id]===cs && q.id!==p.id) : [];
